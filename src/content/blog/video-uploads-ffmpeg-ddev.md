@@ -1,6 +1,6 @@
 ---
 title: "Video Uploads in DDEV: FFmpeg, Upload Limits, and a Transcode Worker"
-pubDate: 2026-11-24
+pubDate: 2026-12-01
 summary: Add FFmpeg to the web container, get past PHP's 100 MB upload limit, keep large uploads out of Mutagen sync, and transcode in a web_extra_daemons worker instead of the upload request.
 author: Mark Santos
 featureImage:
