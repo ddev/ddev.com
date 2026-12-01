@@ -1,6 +1,6 @@
 ---
 title: "Vibe-Code Your Own Local Dev Environment, or Use DDEV? What's the Difference"
-pubDate: 2026-11-25
+pubDate: 2026-12-01
 summary: Starting nginx, PHP-FPM, and a database on your computer is the easy part, and AI makes it even easier. What DDEV adds is per-project networking, the Traefik router, per-project PHP, web server, and database versions, an add-on ecosystem, support, and a nonprofit that will still be maintaining it next year.
 author: Randy Fay
 featureImage:
@@ -62,7 +62,7 @@ When a project needs something unusual, like an extra PHP extension or a newer I
 
 ## The Add-on Ecosystem
 
-The [DDEV Add-on Registry](https://addons.ddev.com) lists 317 add-ons today. 27 of them are official add-ons maintained by the DDEV team, and the other 290 come from the community. Redis, Solr, Elasticsearch, OpenSearch, Memcached, Varnish, MongoDB, RabbitMQ, Selenium, and many more are one command away:
+The [DDEV Add-on Registry](https://addons.ddev.com) lists 320 add-ons today. 27 of them are official add-ons maintained by the DDEV team, and the other 293 come from the community. Redis, Solr, Elasticsearch, OpenSearch, Memcached, Varnish, MongoDB, RabbitMQ, Selenium, and many more are one command away:
 
 ```bash
 ddev add-on get ddev/ddev-solr
@@ -134,21 +134,21 @@ But "I don't want Docker" doesn't mean what it did a few years ago. You don't ne
 
 ## The Comparison
 
-|                                  | Native or vibe-coded stack | Herd, Local, and similar                         | Your own docker-compose | DDEV                                     |
-| -------------------------------- | -------------------------- | ------------------------------------------------ | ----------------------- | ---------------------------------------- |
-| Project isolation                | None, shared servers       | None, shared servers                             | Yes                     | Yes, a network per project               |
-| Hostnames and HTTPS              | Edits `/etc/hosts`         | Built-in                                         | You build it            | `*.ddev.site`, Traefik, trusted HTTPS    |
-| PHP version per project          | Usually                    | Yes                                              | Yes                     | 5.6 through 8.6                          |
-| Database version per project     | No, one per engine         | Varies                                           | Yes                     | Yes, MariaDB, MySQL, PostgreSQL          |
-| Web server per project           | Sometimes                  | Usually one                                      | Yes                     | nginx, Apache, or generic                |
-| Extra services                   | What the author ships      | What the vendor ships                            | You build them          | 317 add-ons                              |
-| Configuration in your repository | Usually not                | Herd: `herd.yml`, for what Herd ships; Local: No | Yes                     | Yes, `.ddev`                             |
-| Project types                    | PHP                        | One framework or CMS                             | Anything                | PHP, Node.js, Python, and more           |
-| Platforms                        | Varies                     | Herd: macOS and Windows; Local: also Linux       | Wherever Docker runs    | macOS, Windows, WSL2, Linux, AMD64/ARM64 |
-| Tied to a hosting company        | No                         | Often                                            | No                      | No                                       |
-| License                          | Varies                     | Proprietary, often paid tiers                    | Yours                   | Apache-2.0, free                         |
-| Who maintains it                 | The author, for now        | A company                                        | You                     | The DDEV Foundation, a nonprofit         |
-| Support                          | The author                 | The vendor                                       | You                     | Maintainers and a large community        |
+|                                  | Native or vibe-coded stack         | Herd, Local, and similar                         | Your own docker-compose | DDEV                                     |
+| -------------------------------- | ---------------------------------- | ------------------------------------------------ | ----------------------- | ---------------------------------------- |
+| Project isolation                | None, shared servers               | None, shared servers                             | Yes                     | Yes, a network per project               |
+| Hostnames and HTTPS              | Edits `/etc/hosts` or runs dnsmasq | Built-in                                         | You build it            | `*.ddev.site`, Traefik, trusted HTTPS    |
+| PHP version per project          | Usually                            | Yes                                              | Yes                     | 5.6 through 8.6                          |
+| Database version per project     | No, one per engine                 | Varies                                           | Yes                     | Yes, MariaDB, MySQL, PostgreSQL          |
+| Web server per project           | Sometimes                          | Usually one                                      | Yes                     | nginx, Apache, or generic                |
+| Extra services                   | What the author ships              | What the vendor ships                            | You build them          | 320 add-ons                              |
+| Configuration in your repository | Usually not                        | Herd: `herd.yml`, for what Herd ships; Local: No | Yes                     | Yes, `.ddev`                             |
+| Project types                    | PHP                                | One framework or CMS                             | Anything                | PHP, Node.js, Python, and more           |
+| Platforms                        | Varies                             | Herd: macOS and Windows; Local: also Linux       | Wherever Docker runs    | macOS, Windows, WSL2, Linux, AMD64/ARM64 |
+| Tied to a hosting company        | No                                 | Often                                            | No                      | No                                       |
+| License                          | Varies                             | Proprietary, often paid tiers                    | Yours                   | Apache-2.0, free                         |
+| Who maintains it                 | The author, for now                | A company                                        | You                     | The DDEV Foundation, a nonprofit         |
+| Support                          | The author                         | The vendor                                       | You                     | Maintainers and a large community        |
 
 ## Go Ahead and Build One
 

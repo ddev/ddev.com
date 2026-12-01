@@ -1,8 +1,8 @@
 ---
 title: "Why use DDEV instead of rolling your own Docker-based local dev solution?"
 pubDate: 2022-12-22
-modifiedDate: 2026-11-19
-modifiedComment: "Added the DDEV Foundation and a link to the newer comparison with native and vibe-coded local development tools."
+modifiedDate: 2026-12-01
+modifiedComment: "Added the DDEV Foundation, a link to the newer comparison with native and vibe-coded local development tools, and updated the PHP version range to 5.6-8.6."
 summary: The benefits of using DDEV instead of a custom Docker setup for local development.
 author: Randy Fay
 featureImage:
