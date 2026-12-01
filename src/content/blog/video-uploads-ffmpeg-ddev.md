@@ -196,7 +196,7 @@ content-type: video/mp4
 content-length: 1024
 ```
 
-The originals in `private/` sit outside the docroot, so the web server can't serve them: a request for one returns a 404. An upload with an extension outside the list gets a 415 and never lands in `private/incoming`.
+The originals in `private/` sit outside the docroot, so no URL reaches them and the web server can't serve them. An upload with an extension outside the list gets a 415 and never lands in `private/incoming`.
 
 ## Limits
 
@@ -204,3 +204,9 @@ The originals in `private/` sit outside the docroot, so the web server can't ser
 - One worker encodes one file at a time, and uploads wait their turn.
 - Each project that adds FFmpeg builds its own web image, about 540 MB larger here.
 - The worker trusts FFmpeg to reject a file that isn't video. A server that takes uploads from the public also needs a size limit per user and a check on the duration before it spends minutes of CPU on a file.
+
+## Try the Demo Project
+
+Everything above is in a small demo project, [markksantos/ddev-ffmpeg-video-uploads](https://github.com/markksantos/ddev-ffmpeg-video-uploads). Its index page is an upload form that lists the finished videos, and `upload_dirs` is set as described above. Clone it, run `ddev start` and `ddev launch`, and upload a phone video. The README shows how to check the result.
+
+Issues are open on that repository. If the setup behaves differently for you, on another DDEV version, Docker provider, or operating system, or inside Drupal, WordPress, or Laravel, please open one with what you ran and what you saw.
