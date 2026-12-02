@@ -4,13 +4,13 @@ pubDate: 2026-12-02
 summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, a DDEV GUI coming in December, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
 author: Randy Fay
 featureImage:
-  src: "/img/blog/2026/11/ddev-november-2026-featureimage.jpg"
-  alt: "Nancy Lewis: REPLACE_ME painting title, REPLACE_ME description"
+  src: "/img/blog/2026/11/ddev-november-december-2026-featureimage.jpg"
+  alt: "Nancy Lewis: Winter Coming Out, watercolor painting of a river curving past green trees below red canyon walls, with snow on the distant mesas"
 categories:
   - Newsletters
 ---
 
-What happened around DDEV this month:
+What happened around DDEV in November and early December:
 
 - [Releases](#releases)
 - [A DDEV GUI, and Thanks to Everyone Who Built One First](#a-ddev-gui-and-thanks-to-everyone-who-built-one-first)
@@ -32,12 +32,7 @@ What happened around DDEV this month:
 
 REPLACE_ME: one or two paragraphs on the DDEV GUI expected in December: what it is, which platforms, and where to try it.
 
-People have been building their own interfaces on top of the DDEV CLI for years, and they showed us what users wanted. Thanks to all of them, including the ones from the last two months:
-
-- [DDrovr↗](https://ddrovr.com/), a native macOS app from Bison Digital
-- [ddev-clim↗](https://github.com/lemachinarbo/ddev-clim), a terminal UI from lemachinarbo that can restore your running projects at boot
-- [Stackyard↗](https://github.com/jaayala03/stackyard), a Python and GTK desktop app from jaayala03 for creating, cloning, and managing DDEV projects on Linux, in English and Spanish
-- [Webship Workspace↗](https://natshah.com/blog/webship-workspace-npm-one-workspace-many-connected-spaces), Rajab Natshah's developer dashboard, which runs in its own DDEV project and gives each project its own containers. Install it with `npm install -g @webship.co/workspace`.
+People have been building interfaces on top of the DDEV CLI for years, and they showed us what users wanted. Thanks to AkibaAT for the [PhpStorm DDEV Integration plugin↗](https://plugins.jetbrains.com/plugin/18813-ddev-integration), Biati Digital for [DDEV Manager for VS Code↗](https://marketplace.visualstudio.com/items?itemName=biati.ddev-manager), Klemens Arro for [DDEVBar↗](https://klemens.ee/ddevbar/), VonLoxx for [DDEV Manager↗](https://github.com/DDEV-Manager/ddev-manager), ChaosKing for [DDEV GUI↗](https://github.com/theChaosCoder/ddev-gui), damms005 for [DevWorkspacePro↗](https://devworkspacepro.com/), dave-agilepixel for [DDEVUI↗](https://github.com/dave-agilepixel/DDEV-Apple-GUI), shiv122 for [ddev-ui↗](https://github.com/shiv122/ddev-ui), Bison Digital for [DDrovr↗](https://ddrovr.com/), lemachinarbo for [ddev-clim↗](https://github.com/lemachinarbo/ddev-clim), jaayala03 for [Stackyard↗](https://github.com/jaayala03/stackyard), and Rajab Natshah for [Webship Workspace↗](https://natshah.com/blog/webship-workspace-npm-one-workspace-many-connected-spaces).
 
 ## Ten Years of DDEV
 
@@ -46,14 +41,14 @@ The first commit in the DDEV repository is dated [February 3, 2017↗](https://g
 ## Add-on Alley
 
 - [ddev-sql-sync↗](https://github.com/atj4me/ddev-sql-sync) by Ajith Thampi Joseph brings Drush-style `sql-sync` to any server you can reach over SSH, with aliases and sanitizing on by default. Read [SQL Sync for DDEV](sql-sync-ddev-addon.md).
-- [ddev-typo3-deployer-pull↗](https://github.com/ErHaWeb/ddev-typo3-deployer-pull) by Eric Harrer adds `ddev pull typo3-deployer`, which copies a TYPO3 database and the `upload_dirs` from a server, with `--skip-db`, `--skip-files`, and `--environment` options. It needs DDEV v1.25.0 or later. Eric explains it in [Syncing a TYPO3 Database and Uploads with DDEV↗](https://www.eric-harrer.de/en/news/syncing-a-typo3-database-and-uploads-with-ddev), and there's a German thread on [t3forum↗](https://t3forum.net/d/1174-ddev-add-on-typo3-datenbank-und-upload-verzeichnisse-vom-server-synchronisieren).
+- [ddev-typo3-deployer-pull↗](https://github.com/ErHaWeb/ddev-typo3-deployer-pull) by Eric Harrer adds `ddev pull typo3-deployer`, which copies a TYPO3 database and the `upload_dirs` from a server, with `--skip-db`, `--skip-files`, and `--environment` options. It reads the hosts from your Deployer `.hosts.yml` and exports the database with TYPO3 Console on the server, so no database credentials are stored in the project. It needs DDEV v1.25.0 or later, and Eric has tested it on macOS but not yet on Windows or Linux. Eric explains it in [Syncing a TYPO3 Database and Uploads with DDEV↗](https://www.eric-harrer.de/en/news/syncing-a-typo3-database-and-uploads-with-ddev) and, in German, on [t3forum↗](https://t3forum.net/d/1174-ddev-add-on-typo3-datenbank-und-upload-verzeichnisse-vom-server-synchronisieren), where he asks for test reports.
 - [ddev-php-debugger↗](https://github.com/agence-adeliom/ddev-php-debugger) by Adeliom replaces Xdebug with php-debugger, a step-debug-only fork with much less overhead when it's loaded but not in use. `ddev xdebug on` works as before. It needs PHP 8.2 or later: `ddev add-on get agence-adeliom/ddev-php-debugger`.
 
 ## Shout-outs
 
 - [Steffen Maechtel↗](https://github.com/steffenmaechtel) fixed custom commands losing their group-write bit and ACLs in v1.25.6, and wrote [Giving an AI Agent Its Own Linux User (Without Breaking DDEV)](giving-an-ai-agent-its-own-linux-user.md) about running a coding agent as its own user on WSL2.
 - [Atesca↗](https://github.com/Atesca) found that PHP files in denied directories could still run, so v1.25.6 now puts the nginx deny rules before the PHP location.
-- [New England Drupal Camp↗](https://nedcamp.org/) made a donation to the DDEV Foundation this month and is now a featured sponsor. Thank you!
+- [New England Drupal Camp↗](https://nedcamp.org/) made a donation to the DDEV Foundation in November and is now a featured sponsor. Thank you!
 
 ## Reading List
 
@@ -61,6 +56,7 @@ Drupal:
 
 - [Rick and Migraty↗](https://gitlab.com/davidjguru/rick-and-migraty) by David Rodríguez (davidjguru) is a Drupal 11 migration playground that imports Rick and Morty data into custom entities, set up to clone and run with `ddev start`.
 - [Beyond Batch and Queue: Temporal integration with Drupal↗](https://www.tag1.com/blog/temporal-integration-with-drupal/) by Károly Négyesi of Tag1 runs the Temporal workflow engine next to Drupal with the `tag1consulting/ddev-temporalio` add-on.
+- [Deploying Drupal: a new book on shipping Drupal sites↗](https://www.velir.com/news/2026/11/30/deploying-drupal-a-new-book-on-shipping-drupal-sites) from Velir. REPLACE_ME: author, and how the book uses DDEV.
 
 WordPress:
 
@@ -77,7 +73,10 @@ Craft CMS:
 Everything else:
 
 - [Inspecting my local projects on mobile↗](https://thanasispsarros.com/nerd-snipes/inspecting-my-local-projects-on-mobile) by Thanasis Psarros adds a `ddev lan` host command to test DDEV sites and Vite dev servers from a phone on the same network, on Windows with WSL2.
-- Kiri, a new free Docker engine for macOS, published [Kiri vs Colima↗](https://runkiri.com/blog/posts/kiri-vs-colima/) and [Docker Desktop alternatives compared↗](https://runkiri.com/blog/posts/docker-desktop-alternatives-compared/). They don't test DDEV; our own nightly numbers for each Docker provider are in [Docker Provider Performance, 2026](docker-performance.md).
+
+Docker providers:
+
+- [Kiri↗](https://github.com/libracoder/kiri) is a new free container runtime for macOS that serves the Docker API. Kiri 0.3.0 fixed the problems that kept DDEV projects from starting, and [DDEV support just landed in main↗](https://github.com/ddev/ddev/pull/9167) as an experimental provider, with nightly tests and benchmarks. It will be in the next release. Kiri's own [Kiri vs Colima↗](https://runkiri.com/blog/posts/kiri-vs-colima/) and [Docker Desktop alternatives compared↗](https://runkiri.com/blog/posts/docker-desktop-alternatives-compared/) compare it with OrbStack, Colima, Podman, Rancher Desktop, and Docker Desktop, using Kiri's benchmarks, not DDEV's. Our nightly numbers for each provider are in [Docker Provider Performance, 2026](docker-performance.md).
 
 ## Watch Party
 
@@ -110,7 +109,7 @@ If DDEV has helped your team, consider sponsoring. → [Become a sponsor↗](/sp
 
 ## That's a Wrap
 
-Built an add-on, written a post, given a talk, or made a tool on top of DDEV? Tell us in [Discord↗](/s/discord) and it may show up here next month.
+Built an add-on, written a post, given a talk, or made a tool on top of DDEV? Tell us in [Discord↗](/s/discord) and it may show up in the next newsletter.
 
 - [Blog↗](https://ddev.com/blog/)
 - [LinkedIn↗](https://www.linkedin.com/company/ddev-foundation)
