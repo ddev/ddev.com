@@ -54,7 +54,7 @@ database:
   version: "10.4"
 ```
 
-Another project running at the same time can use PHP 8.6 with `nginx-fpm` and PostgreSQL 18, and a third can use `webserver_type: generic` to run [FrankenPHP](using-frankenphp-with-ddev.md) or a Node.js server. DDEV currently supports PHP 5.6 through 8.6, MariaDB 5.5 through 12.3, MySQL 5.5 through 9.7, and PostgreSQL 9 through 18, so you can bring an [old project with unsupported PHP and MySQL](legacy-projects-with-unsupported-php-and-mysql-using-ddev.md) back to life without touching your other projects. And every time a new stable version of one of these key components comes out, DDEV adds it to the list in a release. 
+Another project running at the same time can use PHP 8.6 with `nginx-fpm` and PostgreSQL 18, and a third can use `webserver_type: generic` to run [FrankenPHP](using-frankenphp-with-ddev.md) or a Node.js server. DDEV currently supports PHP 5.6 through 8.6, MariaDB 5.5 through 12.3, MySQL 5.5 through 9.7, and PostgreSQL 9 through 18, so you can bring an [old project with unsupported PHP and MySQL](legacy-projects-with-unsupported-php-and-mysql-using-ddev.md) back to life without touching your other projects. And every time a new stable version of one of these key components comes out, DDEV adds it to the list in a release.
 
 The database version is the one native stacks have the most trouble with. With one shared MariaDB server, every project gets the same MariaDB version. If one client is on MariaDB 10.4 and another is moving to 11.8, you're out of luck. In DDEV each project has its own database container with its own version, and `ddev snapshot` saves and restores it in seconds.
 
