@@ -10,7 +10,7 @@ categories:
   - DevOps
 ---
 
-Every few weeks I see a note about a new local development tool. As with everything else, many of them were written in an afternoon with an AI agent, and the announcement often includes the words "ditching Docker". One I looked at recently has about 37,000 lines of Rust, a desktop app, a CLI, an MCP server, and native packages for four platforms, and the repository was five days old when I looked. It starts nginx or Apache, PHP-FPM, MariaDB, Redis, and Mailpit directly on your computer, with HTTPS and a `.test` hostname for each project.
+Every few weeks I see a note about a new local development tool. These days many of them are written with an AI agent in an afternoon or a few days, and the announcement often includes the words "ditching Docker". One I looked at recently has about 37,000 lines of Rust, a desktop app, a CLI, an MCP server, and native packages for four platforms, and the repository was five days old when I looked. It starts nginx or Apache, PHP-FPM, MariaDB, Redis, and Mailpit directly on your computer, with HTTPS and a `.test` hostname for each project.
 
 It's impressive, and we're all amazed by what can now be done with a coding agent. It's also not a new idea. MAMP, WAMP, XAMPP, Laravel Valet, [Laravel Herd](https://herd.laravel.com/), and [Local](https://localwp.com/) have all been "run the web components natively" tools for years, and plenty of people are happy with them.
 
