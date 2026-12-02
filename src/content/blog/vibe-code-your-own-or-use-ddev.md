@@ -10,11 +10,11 @@ categories:
   - DevOps
 ---
 
-Every few weeks I see a note about a new local development tool. As with everything else, they were written in an afternoon with an AI agent, and the announcement often includes the words "ditching Docker". One I looked at recently has about 37,000 lines of Rust, a desktop app, a CLI, an MCP server, and native packages for four platforms, and the repository was five days old when I looked. It starts nginx or Apache, PHP-FPM, MariaDB, Redis, and Mailpit directly on your computer, with HTTPS and a `.test` hostname for each project.
+Every few weeks I see a note about a new local development tool. As with everything else, many of them were written in an afternoon with an AI agent, and the announcement often includes the words "ditching Docker". One I looked at recently has about 37,000 lines of Rust, a desktop app, a CLI, an MCP server, and native packages for four platforms, and the repository was five days old when I looked. It starts nginx or Apache, PHP-FPM, MariaDB, Redis, and Mailpit directly on your computer, with HTTPS and a `.test` hostname for each project.
 
 It's impressive, and we're all amazed by what can now be done with a coding agent. It's also not a new idea. MAMP, WAMP, XAMPP, Laravel Valet, [Laravel Herd](https://herd.laravel.com/), and [Local](https://localwp.com/) have all been "run the web components natively" tools for years, and plenty of people are happy with them.
 
-But I think a lot of people don't see the difference between running web components and a local development environment. Starting nginx, PHP, and a database is the easy part. AI has made it easier still. The hard parts are what happens with the second project, the tenth project, the second developer on the team, the client who needs Solr, the legacy site on PHP 7.2, and the operating system update next spring. Those are what DDEV has spent more than ten years on.
+But I think a lot of people don't see the difference between running web components and a local development environment. Starting nginx, PHP, and a database is the easy part. AI has made it easier still. The hard parts are what happens with the second project, the tenth project, the second developer on the team, the client who needs Solr, the legacy site on PHP 7.2, and the operating system update next spring. Those are what DDEV has spent almost ten years on.
 
 Of course, I'm biased after almost 10 years of helping DDEV respond to real developer team needs. Here's what I think the differences are.
 
@@ -56,7 +56,7 @@ database:
 
 Another project running at the same time can use PHP 8.6 with `nginx-fpm` and PostgreSQL 18, and a third can use `webserver_type: generic` to run [FrankenPHP](using-frankenphp-with-ddev.md) or a Node.js server. DDEV currently supports PHP 5.6 through 8.6, MariaDB 5.5 through 12.3, MySQL 5.5 through 9.7, and PostgreSQL 9 through 18, so you can bring an [old project with unsupported PHP and MySQL](legacy-projects-with-unsupported-php-and-mysql-using-ddev.md) back to life without touching your other projects. And every time a new stable version of one of these key components comes out, DDEV adds it to the list in a release.
 
-The database version is the one native stacks have the most trouble with. With one shared MariaDB server, every project gets the same MariaDB version. If one client is on MariaDB 10.4 and another is moving to 11.8, you're out of luck. In DDEV each project has its own database container with its own version, and `ddev snapshot` saves and restores it in seconds.
+The database version is the one native stacks have the most trouble with. With one shared MariaDB server, every project gets the same MariaDB version. If one client is on MariaDB 10.4 and another is moving to 11.8, you're out of luck. Local does better here: each site runs its own MySQL process, with a version you pick from the few that Local ships when you create the site. In DDEV each project has its own database container with its own version, and `ddev snapshot` saves and restores it in seconds.
 
 When a project needs something unusual, like an extra PHP extension or a newer ImageMagick, you add it to `webimage_extra_packages` or put a Dockerfile in `.ddev/web-build/`. That change affects only that project, and it doesn't install anything on your computer.
 
@@ -71,9 +71,9 @@ ddev restart
 
 The official add-ons have automated tests that run every day against current DDEV releases, and many community add-ons use the same test setup. Anybody can write an add-on, and we have a full [add-on maintenance guide](ddev-add-on-maintenance-guide.md).
 
-With a native stack, a new service arrives only when the tool's author (probably YOU) adds it, and then it has to be built and packaged for every supported platform. The README of the tool I looked at says "Memcached is not implemented", which is a sentence won't likely see in DDEV's docs.
+With a native stack, a new service arrives only when the tool's author (probably YOU) adds it, and then it has to be built and packaged for every supported platform. The README of the tool I looked at says "Memcached is not implemented", which is a sentence you won't likely see in DDEV's docs.
 
-## Your Configuration Lives in Your Repository, Your Whole Team has the Same Config
+## Your Configuration Lives in Your Repository, Your Whole Team Has the Same Config
 
 Everything about a DDEV project lives in its `.ddev` directory, and you commit that directory. A new developer on the team clones the repository, runs `ddev start`, and has the same PHP version, the same database version, the same add-ons, the same hostnames, and the same custom commands as everybody else. It works the same on macOS, Windows, WSL2, and Linux, on both AMD64 and ARM64.
 
@@ -122,7 +122,7 @@ AI makes the first version of a tool cheap. It doesn't make the next five years 
 
 Somebody has to answer questions when a new macOS release changes how certificates are trusted, when a Linux distribution drops a library the bundled PHP needs, when Docker Desktop or OrbStack changes something, when a new PHP or database version comes out, and when a user in another country has a VPN that does something nobody has seen before. The first version of a local development tool is the easy part. Month 5 is when the real work starts, and in year 5 it's still going on.
 
-DDEV has been doing that work for almost ten years. We run automated tests on every supported platform and Docker provider, and benchmark them every night. New PHP, database, and CMS versions are usually supported before their release. And you can [get support](https://docs.ddev.com/en/stable/users/support/) from the maintainers and the community in [Discord](/s/discord), and the [issue queue](https://github.com/ddev/ddev/issues) from people who have probably seen your problem before.
+DDEV has been doing that work for almost ten years. We run automated tests on every supported platform and Docker provider, and benchmark them every night. New PHP, database, and CMS versions are usually supported before their release. And you [get support](https://docs.ddev.com/en/stable/users/support/) from the maintainers and the community in [Discord](/s/discord) and the [issue queue](https://github.com/ddev/ddev/issues).
 
 That work is paid for by the DDEV Foundation, which pays the maintainers, keeps public financial reports, and has a board of directors, so DDEV doesn't depend on one person's weekend or one company's priorities. I wrote more about that in [Securing DDEV's Future](sustainability-for-ddev.md).
 
@@ -134,28 +134,26 @@ But "I don't want Docker" doesn't mean what it did a few years ago. You don't ne
 
 ## The Comparison
 
-|                                  | Native or vibe-coded stack         | Herd, Local, and similar                         | Your own docker-compose | DDEV                                     |
-| -------------------------------- | ---------------------------------- | ------------------------------------------------ | ----------------------- | ---------------------------------------- |
-| Project isolation                | None, shared servers               | None, shared servers                             | Yes                     | Yes, a network per project               |
-| Hostnames and HTTPS              | Edits `/etc/hosts` or runs dnsmasq | Built-in                                         | You build it            | `*.ddev.site`, Traefik, trusted HTTPS    |
-| PHP version per project          | Usually                            | Yes                                              | Yes                     | 5.6 through 8.6                          |
-| Database version per project     | No, one per engine                 | Varies                                           | Yes                     | Yes, MariaDB, MySQL, PostgreSQL          |
-| Web server per project           | Sometimes                          | Usually one                                      | Yes                     | nginx, Apache, or generic                |
-| Extra services                   | What the author ships              | What the vendor ships                            | You build them          | 320 add-ons                              |
-| Configuration in your repository | Usually not                        | Herd: `herd.yml`, for what Herd ships; Local: No | Yes                     | Yes, `.ddev`                             |
-| Project types                    | PHP                                | One framework or CMS                             | Anything                | PHP, Node.js, Python, and more           |
-| Platforms                        | Varies                             | Herd: macOS and Windows; Local: also Linux       | Wherever Docker runs    | macOS, Windows, WSL2, Linux, AMD64/ARM64 |
-| Tied to a hosting company        | No                                 | Often                                            | No                      | No                                       |
-| License                          | Varies                             | Proprietary, often paid tiers                    | Yours                   | Apache-2.0, free                         |
-| Who maintains it                 | The author, for now                | A company                                        | You                     | The DDEV Foundation, a nonprofit         |
-| Support                          | The author                         | The vendor                                       | You                     | Maintainers and a large community        |
+|                                  | Native or vibe-coded stack         | Herd, Local, and similar                              | Your own docker-compose | DDEV                                     |
+| -------------------------------- | ---------------------------------- | ----------------------------------------------------- | ----------------------- | ---------------------------------------- |
+| Project isolation                | None, shared servers               | Herd: none, shared servers; Local: separate processes | Yes                     | Yes, a network per project               |
+| Hostnames and HTTPS              | Edits `/etc/hosts` or runs dnsmasq | Built-in                                              | You build it            | `*.ddev.site`, Traefik, trusted HTTPS    |
+| PHP version per project          | Usually                            | Yes                                                   | Yes                     | 5.6 through 8.6                          |
+| Database version per project     | No, one per engine                 | Varies                                                | Yes                     | Yes, MariaDB, MySQL, PostgreSQL          |
+| Web server per project           | Sometimes                          | Herd: nginx; Local: nginx or Apache                   | Yes                     | nginx, Apache, or generic                |
+| Extra services                   | What the author ships              | What the vendor ships                                 | You build them          | 322 add-ons                              |
+| Configuration in your repository | Usually not                        | Herd: `herd.yml`, for what Herd ships; Local: No      | Yes                     | Yes, `.ddev`                             |
+| Project types                    | PHP                                | One framework or CMS                                  | Anything                | PHP, Node.js, Python, and more           |
+| Platforms                        | Varies                             | Herd: macOS and Windows; Local: also Linux            | Wherever Docker runs    | macOS, Windows, WSL2, Linux, AMD64/ARM64 |
+| Tied to a hosting company        | No                                 | Often                                                 | No                      | No                                       |
+| License                          | Varies                             | Proprietary, often paid tiers                         | Yours                   | Apache-2.0, free                         |
+| Who maintains it                 | The author, for now                | A company                                             | You                     | The DDEV Foundation, a nonprofit         |
+| Support                          | The author                         | The vendor                                            | You                     | Maintainers and a large community        |
 
 ## Go Ahead and Build One
 
 If you enjoy building your own local development environment, go ahead. You'll learn a lot about web servers and PHP-FPM and certificates, and I'll probably enjoy reading about it. But if you want to spend your time on your projects instead of on your development environment, that's what DDEV is for.
 
-DDEV is free, open-source, and owned by a nonprofit, and it's sustained by people and organizations who use it. If it saves you time, please consider [sponsoring DDEV](/sponsor). Sponsorships to the DDEV Foundation may be tax-deductible in the US. And come tell us what you think in [Discord](/s/discord).
+DDEV is free, open-source, and owned by a nonprofit, and it's sustained by people and organizations who use it. If it saves you time, please consider [sponsoring DDEV](/sponsor). Sponsorships to the DDEV Foundation may be tax-deductible in the US.
 
-## Let Us Know What You Want and Need
-
-DDEV exists for its community and wouldn't be anything at all without these years of community contribution. We want to hear from you about what you need, and to see your contributions (which are easier than ever with AI). In this rapidly changing world we don't know what the future holds, but we hope that DDEV will still be relevant to you in coming months and years.
+DDEV exists for its community and wouldn't be anything at all without these years of community contribution. Come tell us what you think and what you need in [Discord](/s/discord). We want to see your contributions too (which are easier than ever with AI). In this rapidly changing world we don't know what the future holds, but we hope that DDEV will still be relevant to you in coming months and years.

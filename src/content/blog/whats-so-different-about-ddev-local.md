@@ -1,7 +1,7 @@
 ---
 title: "What’s so different about DDEV?"
 pubDate: 2022-10-30
-modifiedDate: 2026-12-01
+modifiedDate: 2026-12-03
 modifiedComment: "Added the DDEV Foundation, sponsorship, and a link to the newer comparison with native and vibe-coded local development tools, and updated the PHP version range to 5.6-8.6."
 summary: What makes DDEV stand out among other local development tools.
 author: Randy Fay
