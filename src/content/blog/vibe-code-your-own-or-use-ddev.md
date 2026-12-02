@@ -155,3 +155,7 @@ But "I don't want Docker" doesn't mean what it did a few years ago. You don't ne
 If you enjoy building your own local development environment, go ahead. You'll learn a lot about web servers and PHP-FPM and certificates, and I'll probably enjoy reading about it. But if you want to spend your time on your projects instead of on your development environment, that's what DDEV is for.
 
 DDEV is free, open-source, and owned by a nonprofit, and it's sustained by people and organizations who use it. If it saves you time, please consider [sponsoring DDEV](/sponsor). Sponsorships to the DDEV Foundation may be tax-deductible in the US. And come tell us what you think in [Discord](/s/discord).
+
+## Let Us Know What You Want and Need
+
+DDEV exists for its community and wouldn't be anything at all without these years of community contribution. We want to hear from you about what you need, and to see your contributions (which are easier than ever with AI). In this rapidly changing world we don't know what the future holds, but we hope that DDEV will still be relevant to you in coming months and years.
