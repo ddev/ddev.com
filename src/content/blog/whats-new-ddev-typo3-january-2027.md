@@ -1,17 +1,38 @@
 ---
-title: "What's New in DDEV for TYPO3 Folks: December 2026"
-pubDate: 2026-12-15
+title: "What's New in DDEV for TYPO3 Folks: January 2027"
+pubDate: 2027-01-15
 summary: "An update for TYPO3 developers: three new ways to pull a production database and fileadmin into DDEV, a TYPO3 14 quickstart, a workaround for extension repositories with a `.Build/public` docroot on Apache, the PHP and nginx security news, DDEV v1.25.5 and v1.25.6, the DDEV GUI and new defaults coming in v1.26.0, the annual planning meeting, and why sponsorship matters."
 author: Randy Fay
 featureImage:
-  src: /img/blog/2026/12/typo3-ddev-december-2026-roundup.png
-  alt: "TYPO3 and DDEV logos in falling snow on a dark blue background, with the title What's New in DDEV for TYPO3 Folks, December 2026"
+  src: /img/blog/2027/01/typo3-ddev-january-2027-roundup.png
+  alt: "TYPO3 and DDEV logos in falling snow on a dark blue background, with the title What's New in DDEV for TYPO3 Folks, January 2027"
 categories:
   - Announcements
   - Community
 ---
 
-Here's the December TYPO3-with-DDEV news. In October the theme was databases inside DDEV: snapshots, seeds, and a database per branch. This quarter, the TYPO3 community built tools for the step before that, getting a copy of the production database and `fileadmin` onto your machine.
+<!-- textlint-disable no-todo,terminology -->
+
+:::warning[TODO before submission (delete this box)]
+
+Drafted December 2, 2026. Add items as they come up, and check these before sending it to news.typo3.com:
+
+- [ ] Extension developers on Apache: has [ddev/ddev#9170](https://github.com/ddev/ddev/issues/9170) been fixed, and in which release? Update or drop the workaround.
+- [ ] v1.26.0: if it's released, turn "Coming in v1.26.0" into a release section with a link to the release post, and check the defaults against what shipped ([ddev/ddev#8846](https://github.com/ddev/ddev/issues/8846)).
+- [ ] DDEV GUI: is it still experimental, and is there a docs page or blog post to link to?
+- [ ] Annual review and planning meeting: fill in the date and times, and link the agenda discussion.
+- [ ] Sponsorship: update the monthly figure, the percentage, and the agency count.
+- [ ] Ten years of DDEV: add the anniversary plans once they're announced.
+- [ ] New DDEV releases or security advisories in December and January.
+- [ ] New TYPO3-related add-ons, posts, and talks since December 2: check the [November/December newsletter](https://github.com/ddev/ddev.com/pull/793), the [add-on registry](https://addons.ddev.com/), t3forum, news.typo3.com, TYPO3 Slack, and the DDEV Discord.
+- [ ] Updates to the tools covered here: Snapshot (0.9.0 beta when drafted), ddev-typo3-deployer-pull (v3.0.1), ddev-sql-sync, and t3wtk-quickstart-shell.
+- [ ] TODO: add more items here as they come up.
+
+:::
+
+<!-- textlint-enable no-todo,terminology -->
+
+Here's the January TYPO3-with-DDEV news. In October the theme was databases inside DDEV: snapshots, seeds, and a database per branch. This quarter, the TYPO3 community built tools for the step before that, getting a copy of the production database and `fileadmin` onto your machine.
 
 ## Table of Contents
 
@@ -103,6 +124,12 @@ The PHP2Shell week showed how much PHP depends on a few people. Ondřej Surý pa
 
 ## Coming in v1.26.0
 
+<!-- textlint-disable no-todo,terminology -->
+
+TODO: update this section if v1.26.0 is out by the time this is submitted.
+
+<!-- textlint-enable no-todo,terminology -->
+
 The next release is planned as v1.26.0, and it's already taking shape in DDEV's `main` branch:
 
 - **A DDEV GUI.** The experimental `ddev gui` opens a desktop app for macOS, Linux, and Windows, including DDEV in WSL2, with a tray menu and notifications when a job finishes. `ddev gui --browser` opens the same interface in a browser. It does what `ddev tui` does: start, stop, restart, and delete projects, open the site and Mailpit, follow logs, manage add-ons and snapshots, and turn Xdebug and XHGui on and off. To try it now, `ddev utility download-ddev --head` downloads the latest `main` build, with the app, into `~/tmp/ddev-download-ddev/` without touching your installed DDEV.
@@ -118,6 +145,12 @@ The next release is planned as v1.26.0, and it's already taking shape in DDEV's 
 - [Video Uploads in DDEV](https://ddev.com/blog/video-uploads-ffmpeg-ddev/) adds FFmpeg to the web container, raises PHP's upload limits, and transcodes in a background worker, which applies to a TYPO3 site that accepts video.
 - DDEV turns ten in February: the [first commit](https://github.com/ddev/ddev/commit/c8f946d4fa72996c19e9d1a796f66549699e4c8f) is dated February 3, 2017. Send us your stories, and tell us about the oldest TYPO3 project you still run in DDEV.
 
+<!-- textlint-disable no-todo,terminology -->
+
+- TODO: add other news from December and January here.
+
+<!-- textlint-enable no-todo,terminology -->
+
 ## Join the Annual Review and Planning Meeting
 
 Each year the DDEV advisory group looks back at the year and decides what to work on next, and the meeting is open to everyone. This year's runs for two hours, on **REPLACE_ME date, at REPLACE_ME US Mountain / REPLACE_ME CET**, on [Zoom](https://us02web.zoom.us/j/7315692237?pwd=RHR6NUkwb0g5WXIzS2NOcXRucCthZz09). If TYPO3 work needs something from DDEV in 2027, this is the place to say so. The agenda will be in [GitHub Discussions](https://github.com/orgs/ddev/discussions), where you can add to it ahead of time.
@@ -126,7 +159,7 @@ Each year the DDEV advisory group looks back at the year and decides what to wor
 
 DDEV is maintained by two people, Stas Zhuk and me, working on it every day, and that is only possible because of sponsorship. Two security releases in four weeks, a diagnosis of the `.Build` problem above on the day it was reported, and quick answers in Discord all come from that time. DDEV and its trademark belong to the community-governed DDEV Foundation, with TYPO3's Benni Mack on its [Board of Directors](https://ddev.com/blog/board-of-directors-established/), so the money goes to the project, not to a company.
 
-As of today, sponsorship is about $10,363/month, 86.4% of our $12,000/month goal. The gap is about $1,640 a month, so 17 agencies at the $100 Featured tier would close it.
+As of early December, sponsorship is about $10,363/month, 86.4% of our $12,000/month goal. The gap is about $1,640 a month, so 17 agencies at the $100 Featured tier would close it.
 
 That's our ask to TYPO3 agencies. If your team runs DDEV on every project and your company isn't a sponsor yet, please take this to whoever owns the budget. At $100/month, your logo goes in the [DDEV README](https://github.com/ddev/ddev#featured-sponsors) and on ddev.com, your whole team gets [coder.ddev.com](https://coder.ddev.com), and you get a year of [Diffy](https://diffy.website/) Pro. At $500/month, DDEV's Tip of the Day thanks you by name in thousands of terminals every day, and your bug reports get priority. Freelancers and individuals can start at $25/month.
 
@@ -136,7 +169,7 @@ Annual payment works too: €1,200 a year counts as the $100 tier. [Sponsor on G
 
 Most of this update came from TYPO3 developers who built something and told us about it, and the 403 above was reported the day after a release. If you're working on something DDEV-related in the TYPO3 world, or have hit a rough edge, find us on the [DDEV Discord](https://ddev.com/s/discord) or any of the other [support channels](https://docs.ddev.com/en/stable/users/support/).
 
-Happy holidays, and thanks for nearly a decade of collaboration between DDEV and TYPO3.
+Happy new year, and thanks for nearly a decade of collaboration between DDEV and TYPO3.
 
 ---
 
