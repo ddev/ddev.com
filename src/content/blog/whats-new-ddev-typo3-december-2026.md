@@ -125,3 +125,7 @@ Annual payment works too: €1,200 a year counts as the $100 tier. [Sponsor on G
 Most of this update came from TYPO3 developers who built something and told us about it, and the 403 above was reported the day after a release. If you're working on something DDEV-related in the TYPO3 world, or have hit a rough edge, find us on the [DDEV Discord](https://ddev.com/s/discord) or any of the other [support channels](https://docs.ddev.com/en/stable/users/support/).
 
 Happy holidays, and thanks for nearly a decade of collaboration between DDEV and TYPO3.
+
+---
+
+DDEV is free and open source, and the people and companies who use it pay for its development. There's no company behind it selling licenses. If DDEV is part of how you work, please help underwrite it: individual developers, agencies that use it on client work, and hosting companies whose customers develop with it locally. [Sponsor DDEV](https://ddev.com/sponsor), or [contact us](https://ddev.com/contact#sponsorship) to talk about what fits your organization.
