@@ -1,11 +1,11 @@
 ---
 title: "What's New in DDEV for TYPO3 Folks: December 2026"
 pubDate: 2026-12-15
-summary: "An update for TYPO3 developers: three new ways to pull a production database and fileadmin into DDEV, a TYPO3 14 quickstart, a workaround for extension repositories with a `.Build/public` docroot on Apache, the PHP and nginx security news, DDEV v1.25.5 and v1.25.6, and why sponsorship matters."
+summary: "An update for TYPO3 developers: three new ways to pull a production database and fileadmin into DDEV, a TYPO3 14 quickstart, a workaround for extension repositories with a `.Build/public` docroot on Apache, the PHP and nginx security news, DDEV v1.25.5 and v1.25.6, the DDEV GUI and new defaults coming in v1.26.0, the annual planning meeting, and why sponsorship matters."
 author: Randy Fay
 featureImage:
   src: /img/blog/2026/12/typo3-ddev-december-2026-roundup.png
-  alt: TYPO3 and DDEV logos, December 2026
+  alt: "TYPO3 and DDEV logos in falling snow on a dark blue background, with the title What's New in DDEV for TYPO3 Folks, December 2026"
 categories:
   - Announcements
   - Community
@@ -99,7 +99,16 @@ The PHP2Shell week showed how much PHP depends on a few people. Ondřej Surý pa
 - `ddev import-db` and `ddev export-db` handle zstd, and `ddev export-db -f db.sql.zst` picks the format from the extension.
 - Global hooks in `~/.ddev/global_config.yaml` run for every project, and `pre-delete` and `post-delete` hooks are new, thanks to [@wazum](https://github.com/wazum).
 - Each project now has its own Composer, npm, and Yarn caches and shell history, so the first `composer install` after upgrading downloads everything again.
-- PHP 8.6.0 is available with `ddev config --php-version=8.6`, but Xdebug, APCu, Redis, and a few other extensions aren't built for it yet. They're already in DDEV's main branch for the next release.
+- PHP 8.6.0 is available with `ddev config --php-version=8.6`. In v1.25.6, Xdebug, APCu, Redis, and a few other extensions aren't built for it yet.
+
+## Coming in v1.26.0
+
+The next release is planned as v1.26.0, and it's already taking shape in DDEV's `main` branch:
+
+- **A DDEV GUI.** The experimental `ddev gui` opens a desktop app for macOS, Linux, and Windows, including DDEV in WSL2, with a tray menu and notifications when a job finishes. `ddev gui --browser` opens the same interface in a browser. It does what `ddev tui` does: start, stop, restart, and delete projects, open the site and Mailpit, follow logs, manage add-ons and snapshots, and turn Xdebug and XHGui on and off. To try it now, `ddev utility download-ddev --head` downloads the latest `main` build, with the app, into `~/tmp/ddev-download-ddev/` without touching your installed DDEV.
+- **PHP 8.6 with the usual extensions,** including Xdebug, XHProf, APCu, and Redis.
+- **New defaults.** The plan in [ddev/ddev#8846](https://github.com/ddev/ddev/issues/8846) is PHP 8.5 for new projects, a newer Node.js, and `omit_project_name_by_default: true`, so a new `.ddev/config.yaml` takes the project name from its directory. PHP 8.2 is planned to leave the base web image, so a TYPO3 13 project on PHP 8.2 would get it installed when DDEV builds its web image, the way PHP 8.1 and older are now. Existing projects keep the `php_version` in their `.ddev/config.yaml`.
+- **TYPO3's current `fileadmin/` headers on nginx.** The TYPO3 nginx template now sends the same Content-Security-Policy headers as TYPO3's own `fileadmin/.htaccess`, including a separate policy for SVG files and `sandbox` ([ddev/ddev#9168](https://github.com/ddev/ddev/pull/9168)), so `nginx-fpm` and `apache-fpm` behave alike.
 
 ## Catching Up
 
@@ -107,8 +116,11 @@ The PHP2Shell week showed how much PHP depends on a few people. Ondřej Surý pa
 - [Giving an AI Agent Its Own Linux User (Without Breaking DDEV)](https://ddev.com/blog/giving-an-ai-agent-its-own-linux-user/) by Steffen Maechtel runs a coding agent as a separate user on WSL2, sharing one DDEV setup.
 - [ddev-php-debugger](https://github.com/agence-adeliom/ddev-php-debugger) by Adeliom replaces Xdebug with php-debugger, a step-debugging-only fork that costs much less when it's loaded but not in use, so a TYPO3 backend isn't slowed down between debugging sessions. `ddev xdebug on` works as before. It needs PHP 8.2 or later: `ddev add-on get agence-adeliom/ddev-php-debugger`.
 - [Video Uploads in DDEV](https://ddev.com/blog/video-uploads-ffmpeg-ddev/) adds FFmpeg to the web container, raises PHP's upload limits, and transcodes in a background worker, which applies to a TYPO3 site that accepts video.
-- A DDEV GUI is on the way. REPLACE_ME: one sentence on the GUI and where to try it, once the November/December newsletter has it.
 - DDEV turns ten in February: the [first commit](https://github.com/ddev/ddev/commit/c8f946d4fa72996c19e9d1a796f66549699e4c8f) is dated February 3, 2017. Send us your stories, and tell us about the oldest TYPO3 project you still run in DDEV.
+
+## Join the Annual Review and Planning Meeting
+
+Each year the DDEV advisory group looks back at the year and decides what to work on next, and the meeting is open to everyone. This year's runs for two hours, on **REPLACE_ME date, at REPLACE_ME US Mountain / REPLACE_ME CET**, on [Zoom](https://us02web.zoom.us/j/7315692237?pwd=RHR6NUkwb0g5WXIzS2NOcXRucCthZz09). If TYPO3 work needs something from DDEV in 2027, this is the place to say so. The agenda will be in [GitHub Discussions](https://github.com/orgs/ddev/discussions), where you can add to it ahead of time.
 
 ## Why Your DDEV Sponsorship Matters
 
