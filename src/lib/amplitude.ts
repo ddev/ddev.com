@@ -605,13 +605,14 @@ const PULL_PROVIDER_PATHS = [
 
 /**
  * The `weeks` most recent finished Sunday-to-Saturday weeks, as YYYYMMDD
- * strings. A week counts as finished 3 days after it ends, because DDEV
- * v1.25.6+ sends a week's `Command Summary` events (timestamped on that
- * week's Thursday) on each device's first run of a later week.
+ * strings. A week counts as finished 7 days after it ends. DDEV v1.25.6+
+ * sends a week's `Command Summary` events (timestamped on that week's
+ * Thursday) on each device's first run of a later week, so they only start
+ * arriving on the Monday after the week, and need several days after that.
  */
 function finishedWeeksRange(weeks: number): { start: string; end: string } {
   const dayMs = 24 * 60 * 60 * 1000
-  const cutoff = new Date(Date.now() - 3 * dayMs)
+  const cutoff = new Date(Date.now() - 7 * dayMs)
   const end = new Date(
     cutoff.getTime() - ((cutoff.getUTCDay() + 1) % 7) * dayMs
   )
