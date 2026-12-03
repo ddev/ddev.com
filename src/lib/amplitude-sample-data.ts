@@ -168,12 +168,6 @@ const CHART_SPECS: Record<string, ChartSpec> = {
       "minio",
     ],
   },
-  ddevPull: {
-    title: "Bundled ddev pull Usage",
-    base: 10000,
-    decay: 0.5,
-    labels: ["pantheon", "acquia", "platform", "upsun", "lagoon"],
-  },
   versions: {
     title: "DDEV Versions",
     base: 10000,
@@ -227,6 +221,19 @@ const COMMAND_USAGE_SPEC: PropertySpec = {
   ],
 }
 
+// Sample fallback for getPullUsage().
+const PULL_USAGE_SPEC: PropertySpec = {
+  base: 8000,
+  decay: 0.5,
+  labels: [
+    "ddev pull pantheon",
+    "ddev pull acquia",
+    "ddev pull platform",
+    "ddev pull upsun",
+    "ddev pull lagoon",
+  ],
+}
+
 // Keyed by the property names passed to getProjectPropertyBreakdown().
 const PROPERTY_SPECS: Record<string, PropertySpec> = {
   "PHP Version": {
@@ -273,6 +280,12 @@ export function getSampleChart(key: string): AmplitudeChart | null {
 // Sample breakdown of command usage (see getCommandUsage).
 export function getSampleCommandUsage(): PropertyBreakdown {
   const spec = COMMAND_USAGE_SPEC
+  return toBreakdown(decayingCounts(spec.labels, spec.base, spec.decay))
+}
+
+// Sample breakdown of `ddev pull` provider usage (see getPullUsage).
+export function getSamplePullUsage(): PropertyBreakdown {
+  const spec = PULL_USAGE_SPEC
   return toBreakdown(decayingCounts(spec.labels, spec.base, spec.decay))
 }
 
