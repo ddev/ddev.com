@@ -13,6 +13,7 @@ categories:
 What happened around DDEV in November and early December:
 
 - [Releases](#releases)
+- [Coming Docker Providers: Apple Container and Kiri](#coming-docker-providers-apple-container-and-kiri)
 - [A DDEV GUI, and Thanks to Everyone Who Built One First](#a-ddev-gui-and-thanks-to-everyone-who-built-one-first)
 - [Ten Years of DDEV](#ten-years-of-ddev)
 - [Add-on Alley](#add-on-alley)
@@ -27,6 +28,15 @@ What happened around DDEV in November and early December:
 
 - [DDEV v1.25.6](release-v1-25-6.md) (November 20): PHP 8.6.0 and the PHP security releases of November 19, a form for interactive `ddev config`, new tables in `ddev list` and `ddev describe`, cache volumes for each project, and nginx deny rules that match what each CMS's `.htaccess` denies on Apache.
 - [Is DDEV Affected by nginx2root?](ddev-and-nginx2root.md): normal DDEV use isn't at risk, and the post says what to check if you've customized nginx or exposed DDEV to a network.
+
+## Coming Docker Providers: Apple Container and Kiri
+
+Two new experimental Docker providers for macOS have support in DDEV's `main` branch, and it will be in the next release:
+
+- [Apple Container↗](https://github.com/apple/container), Apple's own runtime, which runs each container in its own lightweight VM. DDEV reaches it through [socktainer↗](https://github.com/socktainer/socktainer), which serves a Docker-compatible API. It needs macOS 26 or later on Apple silicon, and support is incomplete, since Apple Container never set out to be Docker-compatible. It landed in [ddev/ddev#8656↗](https://github.com/ddev/ddev/pull/8656).
+- [Kiri↗](https://github.com/libracoder/kiri), a new free runtime that serves the Docker API and runs containers in one small Linux VM. Kiri 0.3.0 fixed the problems that kept DDEV projects from starting, so DDEV v1.25.6 already works with it. [ddev/ddev#9167↗](https://github.com/ddev/ddev/pull/9167) makes DDEV detect Kiri as its own provider, so `ddev version` shows `docker-platform kiri`. We've tested it on Apple silicon, not yet on Intel Macs, Linux, or Windows.
+
+Both run in our nightly tests. Setup for each is in [Docker Installation↗](https://docs.ddev.com/en/latest/users/install/docker-installation/), under macOS. To try Apple Container now, or Kiri with the new detection, install a build of `main` with `ddev utility download-ddev --head` or one of the other ways in [Testing Latest Commits on HEAD↗](https://docs.ddev.com/en/latest/developers/building-contributing/#testing-latest-commits-on-head), and keep your current provider for day-to-day work. Tell us what you find in [Discord↗](/s/discord) or the [issue queue↗](https://github.com/ddev/ddev/issues).
 
 ## A DDEV GUI, and Thanks to Everyone Who Built One First
 
@@ -73,11 +83,12 @@ Craft CMS:
 
 Everything else:
 
+- [Vibe-Code Your Own Local Dev Environment, or Use DDEV? What's the Difference](vibe-code-your-own-or-use-ddev.md): starting nginx, PHP-FPM, and a database is the easy part. What DDEV adds is everything after the first project.
 - [Inspecting my local projects on mobile↗](https://thanasispsarros.com/nerd-snipes/inspecting-my-local-projects-on-mobile) by Thanasis Psarros adds a `ddev lan` host command to test DDEV sites and Vite dev servers from a phone on the same network, on Windows with WSL2.
 
 Docker providers:
 
-- [Kiri↗](https://github.com/libracoder/kiri) is a new free container runtime for macOS that serves the Docker API. Kiri 0.3.0 fixed the problems that kept DDEV projects from starting, and [DDEV support just landed in main↗](https://github.com/ddev/ddev/pull/9167) as an experimental provider, with nightly tests and benchmarks. It will be in the next release. Kiri's own [Kiri vs Colima↗](https://runkiri.com/blog/posts/kiri-vs-colima/) and [Docker Desktop alternatives compared↗](https://runkiri.com/blog/posts/docker-desktop-alternatives-compared/) compare it with OrbStack, Colima, Podman, Rancher Desktop, and Docker Desktop, using Kiri's benchmarks, not DDEV's. Our nightly numbers for each provider are in [Docker Provider Performance, 2026](docker-performance.md).
+- Kiri's own [Kiri vs Colima↗](https://runkiri.com/blog/posts/kiri-vs-colima/) and [Docker Desktop alternatives compared↗](https://runkiri.com/blog/posts/docker-desktop-alternatives-compared/) compare it with OrbStack, Colima, Podman, Rancher Desktop, and Docker Desktop, using Kiri's benchmarks, not DDEV's. Our nightly numbers for each provider are in [Docker Provider Performance, 2026](docker-performance.md).
 
 ## Watch Party
 
