@@ -83,6 +83,10 @@ Craft CMS:
 
 - [Custom DDEV Commands↗](https://craftquest.io/lessons/custom-ddev-commands) on CraftQuest, by Ryan Irelan, writes a command that opens the Craft control panel, using `DDEV_HOSTNAME` and the `## Description:` header that `ddev help` shows.
 
+Symfony:
+
+- [Local Symfony development in DDEV↗](https://www.id-sign.com/en/advice/local-symfony-development-in-ddev) from iD-SIGN starts a project with `ddev config --project-type=symfony --docroot=public`, with PHP 8.5 and PostgreSQL 18, and covers `ddev console`, Mailpit, Xdebug, snapshots, Vite HMR through `web_extra_exposed_ports`, and Messenger workers through `web_extra_daemons`.
+
 Everything else:
 
 - [Vibe-Code Your Own Local Dev Environment, or Use DDEV? What's the Difference](vibe-code-your-own-or-use-ddev.md): starting nginx, PHP-FPM, and a database is the easy part. What DDEV adds is everything after the first project.
