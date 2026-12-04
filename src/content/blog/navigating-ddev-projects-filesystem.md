@@ -154,6 +154,7 @@ If you would rather click than type, the community has built several graphical f
 - [DDrovr](https://ddrovr.com/) is a new native macOS app from Bison Digital that shows all your projects on one dashboard. It offers one-click access to URLs, terminal shells, and logs, detects the project's CMS, highlights startup failures, and searches projects with Cmd-K. It needs macOS 14 or later and DDEV v1.24 or later, and works with OrbStack, Docker Desktop, and Colima. It is a download from the site, and the site lists no pricing or source repository.
 - [ddevbar](https://klemens.ee/ddevbar/) is a menu bar app by Klemens Arro for starting, stopping, and restarting projects with a click.
 - [DDEVUI](https://github.com/dave-agilepixel/DDEV-Apple-GUI) is a native app written in Swift and SwiftUI.
+- [Localhost Manager](https://github.com/rupertgermann/localhost-manager) lists DDEV projects on macOS 14 or later. Select a project to open its site or folder, launch your editor, or take a database snapshot.
 
 ### Cross-Platform
 
