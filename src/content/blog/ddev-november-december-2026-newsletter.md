@@ -68,7 +68,7 @@ The first commit in the DDEV repository is dated [February 3, 2017↗](https://g
 
 - [Steffen Maechtel↗](https://github.com/steffenmaechtel) fixed custom commands losing their group-write bit and ACLs in v1.25.6, and wrote [Giving an AI Agent Its Own Linux User (Without Breaking DDEV)](giving-an-ai-agent-its-own-linux-user.md) about running a coding agent as its own user on WSL2.
 - [Atesca↗](https://github.com/Atesca) found that PHP files in denied directories could still run, so v1.25.6 now puts the nginx deny rules before the PHP location.
-- [New England Drupal Camp↗](https://nedcamp.org/) made a $1,781 donation to the DDEV Foundation in November and is now a featured sponsor. Michael Anello [announced it on LinkedIn↗](https://www.linkedin.com/posts/anello_super-generous-gift-share-7529688704647544832-QeWq/), thanking NEDCamp's sponsors, attendees, and volunteers for making it possible and encouraging others to support DDEV too. Thank you!
+- [New England Drupal Camp↗](https://nedcamp.org/) made a $1,781 donation to the DDEV Foundation in November and is now a featured sponsor. NEDCamp [announced it on LinkedIn↗](https://www.linkedin.com/posts/nedcamp2026-nedcamp-ddev-share-7529310180203712514-SxUY/), thanking NEDCamp's sponsors, attendees, and volunteers for making it possible and encouraging others to support DDEV too. Thank you!
 
 ## Reading List
 
