@@ -4,8 +4,8 @@ pubDate: 2026-12-02
 summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, a DDEV GUI and new defaults coming in v1.26.0, Apple Container and Kiri support, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
 author: Randy Fay
 featureImage:
-  src: "/img/blog/2026/11/ddev-november-december-2026-featureimage.jpg"
-  alt: "Nancy Lewis: Winter Coming Out, watercolor painting of a river curving past green trees below red canyon walls, with snow on the distant mesas"
+  src: "/img/blog/2026/12/nedcamp-check.jpg"
+  alt: "Two people on stage at New England Drupal Camp holding a large ceremonial check for $1,781 made out to the DDEV Foundation, dated November 14, 2026, with the memo Keep up the great work!"
 categories:
   - Newsletters
 ---
