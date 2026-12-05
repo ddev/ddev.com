@@ -1,7 +1,7 @@
 ---
 title: "DDEV November/December 2026: v1.25.6 with PHP 8.6.0, a DDEV GUI on the Way, Ten Years of DDEV"
 pubDate: 2026-12-02
-summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, a DDEV GUI coming in December, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
+summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, a DDEV GUI and new defaults coming in v1.26.0, Apple Container and Kiri support, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
 author: Randy Fay
 featureImage:
   src: "/img/blog/2026/11/ddev-november-december-2026-featureimage.jpg"
@@ -14,7 +14,7 @@ What happened around DDEV in November and early December:
 
 - [Releases](#releases)
 - [Coming Docker Providers: Apple Container and Kiri](#coming-docker-providers-apple-container-and-kiri)
-- [A DDEV GUI, and Thanks to Everyone Who Built One First](#a-ddev-gui-and-thanks-to-everyone-who-built-one-first)
+- [Coming in v1.26.0: a DDEV GUI and New Defaults](#coming-in-v1260-a-ddev-gui-and-new-defaults)
 - [Ten Years of DDEV](#ten-years-of-ddev)
 - [Add-on Alley](#add-on-alley)
 - [Shout-outs](#shout-outs)
@@ -38,11 +38,18 @@ Two new experimental Docker providers for macOS have support in DDEV's `main` br
 
 Both run in our nightly tests. Setup for each is in [Docker Installation↗](https://docs.ddev.com/en/latest/users/install/docker-installation/), under macOS. To try Apple Container now, or Kiri with the new detection, install a build of `main` with `ddev utility download-ddev --head` or one of the other ways in [Testing Latest Commits on HEAD↗](https://docs.ddev.com/en/latest/developers/building-contributing/#testing-latest-commits-on-head), and keep your current provider for day-to-day work. Tell us what you find in [Discord↗](/s/discord) or the [issue queue↗](https://github.com/ddev/ddev/issues).
 
-## A DDEV GUI, and Thanks to Everyone Who Built One First
+## Coming in v1.26.0: a DDEV GUI and New Defaults
 
-REPLACE_ME: one or two paragraphs on the DDEV GUI expected in December: what it is, which platforms, and where to try it.
+The next major release is v1.26.0. Here's some of what's planned, and some of it is already in `main`, where you can [try it now↗](https://docs.ddev.com/en/latest/developers/building-contributing/#testing-latest-commits-on-head):
 
-To install it and see what it does, read [DDEV GUI (Experimental)↗](https://docs.ddev.com/en/latest/users/usage/gui/) in the docs.
+- A DDEV GUI. `ddev gui` opens an experimental app for macOS, Windows, and Linux that starts, stops, and restarts projects, opens their sites and Mailpit, and shows what each action prints. It keeps a menu in the system tray or the macOS menu bar, and `ddev gui --browser` opens the same interface in a browser tab. The app runs the `ddev` you already have, so the window and your terminal always show the same projects. It's in `main` now. Read [DDEV GUI (Experimental)↗](https://docs.ddev.com/en/latest/users/usage/gui/) to install it and see what it does.
+- Apple Container and Kiri, described [above](#coming-docker-providers-apple-container-and-kiri).
+- PHP 8.5 becomes the default for new projects, and Node.js 26 the default Node.js version. Existing projects keep the versions in their `.ddev/config.yaml`. Node.js 26 no longer bundles `corepack`, so for projects with `corepack_enable: true`, including new Drupal 10 and 11 projects, DDEV installs it from npm when it builds the web image.
+- The global `omit_project_name_by_default` setting becomes `true`, so by default `ddev config` leaves the `name` out of `.ddev/config.yaml` and the project takes its name from its directory.
+
+The full list is in the [v1.26.0 milestone↗](https://github.com/ddev/ddev/milestone/82).
+
+### Thanks to Everyone Who Built a GUI First
 
 People have been building interfaces on top of the DDEV CLI for years, and they helped us understand what users wanted. Thanks to AkibaAT for the [PhpStorm DDEV Integration plugin↗](https://plugins.jetbrains.com/plugin/18813-ddev-integration), Biati Digital for [DDEV Manager for VS Code↗](https://marketplace.visualstudio.com/items?itemName=biati.ddev-manager), Klemens Arro for [DDEVBar↗](https://klemens.ee/ddevbar/), VonLoxx for [DDEV Manager↗](https://github.com/DDEV-Manager/ddev-manager), ChaosKing for [DDEV GUI↗](https://github.com/theChaosCoder/ddev-gui), damms005 for [DevWorkspace Pro↗](https://devworkspacepro.com/), dave-agilepixel for [DDEVUI↗](https://github.com/dave-agilepixel/DDEV-Apple-GUI), shiv122 for [ddev-ui↗](https://github.com/shiv122/ddev-ui), Bison Digital for [DDrovr↗](https://ddrovr.com/), lemachinarbo for [ddev-clim↗](https://github.com/lemachinarbo/ddev-clim), jaayala03 for [Stackyard↗](https://github.com/jaayala03/stackyard), and Rajab Natshah for [Webship Workspace↗](https://natshah.com/blog/webship-workspace-npm-one-workspace-many-connected-spaces).
 
@@ -89,7 +96,7 @@ Symfony:
 
 Everything else:
 
-- [Vibe-Code Your Own Local Dev Environment, or Use DDEV? What's the Difference](vibe-code-your-own-or-use-ddev.md): starting nginx, PHP-FPM, and a database is the easy part. What DDEV adds is everything after the first project.
+- [Vibe-Code Your Own Local Dev Environment, or Use DDEV? What's the Difference](vibe-code-your-own-or-use-ddev.md): starting nginx, PHP-FPM, and a database is the easy part. What DDEV adds is everything after the first project. Robert Menetray responded with [Building your own dev environment with AI (and why I stick with DDEV)↗](https://menetray.com/en/blog/building-your-own-dev-environment-ai-and-why-i-stick-ddev): setting it up is easy, maintaining it is another story, and he describes his own setup with DDEV and Git worktrees on a home server.
 - [Inspecting my local projects on mobile↗](https://thanasispsarros.com/nerd-snipes/inspecting-my-local-projects-on-mobile) by Thanasis Psarros adds a `ddev lan` host command to test DDEV sites and Vite dev servers from a phone on the same network, on Windows with WSL2.
 
 Docker providers:
