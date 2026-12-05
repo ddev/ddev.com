@@ -1,7 +1,7 @@
 ---
 title: "DDEV November/December 2026: v1.25.6 with PHP 8.6.0, a DDEV GUI on the Way, Ten Years of DDEV"
 pubDate: 2026-12-02
-summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, a DDEV GUI and new defaults coming in v1.26.0, Apple Container and Kiri support, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
+summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, quickstarts for Laravel Go and Laravel Rust, a DDEV GUI and new defaults coming in v1.26.0, Apple Container and Kiri support, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
 author: Randy Fay
 featureImage:
   src: "/img/blog/2026/12/nedcamp-check.jpg"
@@ -13,6 +13,7 @@ categories:
 What happened around DDEV in November and early December:
 
 - [Releases](#releases)
+- [Laravel Go and Rust Quickstarts](#laravel-go-and-rust-quickstarts)
 - [Coming Docker Providers: Apple Container and Kiri](#coming-docker-providers-apple-container-and-kiri)
 - [Coming in v1.26.0: a DDEV GUI and New Defaults](#coming-in-v1260-a-ddev-gui-and-new-defaults)
 - [Ten Years of DDEV](#ten-years-of-ddev)
@@ -28,6 +29,10 @@ What happened around DDEV in November and early December:
 
 - [DDEV v1.25.6](release-v1-25-6.md) (November 20): PHP 8.6.0 and the PHP security releases of November 19, a form for interactive `ddev config`, new tables in `ddev list` and `ddev describe`, cache volumes for each project, and nginx deny rules that match what each CMS's `.htaccess` denies on Apache.
 - [Is DDEV Affected by nginx2root?](ddev-and-nginx2root.md): normal DDEV use isn't at risk, and the post says what to check if you've customized nginx or exposed DDEV to a network.
+
+## Laravel Go and Rust Quickstarts
+
+The DDEV docs now have quickstarts for the first betas of [Laravel Go↗](https://docs.ddev.com/en/stable/users/quickstart/#laravel-go-generic) and [Laravel Rust↗](https://docs.ddev.com/en/stable/users/quickstart/#laravel-rust-generic). Both work with DDEV v1.25.6 and run `laravel dev` with PostgreSQL and Vite hot reload.
 
 ## Coming Docker Providers: Apple Container and Kiri
 
