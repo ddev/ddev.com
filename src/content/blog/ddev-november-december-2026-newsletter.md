@@ -118,9 +118,7 @@ Docker providers:
 
 ## Governance
 
-- REPLACE_ME: board meeting summary.
-- REPLACE_ME: planning for 2027.
-- The next DDEV advisory group meeting, open to everybody, is **January 13, 2027, 9:00–11:00 AM US Mountain / 11:00 AM–1:00 PM US Eastern / 17:00–19:00 CET**, an hour later than usual. It's our annual two-hour meeting, where we review 2026 and talk through plans for 2027.
+- Join us for the most important DDEV advisory group meeting, open to everybody, **January 13, 2027, 9:00–11:00 AM US Mountain / 11:00 AM–1:00 PM US Eastern / 17:00–19:00 CET**, an hour later than usual. It's our annual two-hour meeting, where we review 2026 and talk through plans for 2027.
   [Add to Google Calendar](https://calendar.google.com/calendar/render?action=TEMPLATE&text=DDEV%20Annual%20Review%20and%20Planning%3A%20Board%20and%20Advisory%20Group&dates=20270113T160000Z/20270113T180000Z&details=DDEV%20Annual%20Review%20and%20Planning%3A%20Board%20and%20Advisory%20Group%0ALink%3A%20https%3A%2F%2Fus02web.zoom.us%2Fj%2F7315692237%3Fpwd%3DRHR6NUkwb0g5WXIzS2NOcXRucCthZz09%0AMeeting%20ID%3A%20731%20569%202237%0APasscode%3A%2012345&location=Online&trp=true) • See the [agenda](https://github.com/orgs/ddev/discussions/9294). We love to hear from our community!
 
 ---
@@ -131,7 +129,7 @@ We so appreciate all of you supporting the project!
 
 **October 2026**: ~$10,239/month (85.3% of goal)
 
-**November 2026**: ~$10,368/month (86.4% of goal)
+**December 2026**: ~$10,368/month (86.4% of goal)
 
 If DDEV has helped your team, consider sponsoring. → [Become a sponsor↗](/sponsor)
 
