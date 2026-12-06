@@ -1,7 +1,7 @@
 ---
-title: "DDEV November/December 2026: v1.25.6 with PHP 8.6.0, a DDEV GUI on the Way, Ten Years of DDEV"
+title: "DDEV November/December 2026: Thank You, NEDCamp! v1.25.6 with PHP 8.6.0, a DDEV GUI on the Way, Ten Years of DDEV"
 pubDate: 2026-12-02
-summary: "November/December 2026 DDEV Newsletter: DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, quickstarts for Laravel Go and Laravel Rust, a DDEV GUI and new defaults coming in v1.26.0, Apple Container and Kiri support, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
+summary: "November/December 2026 DDEV Newsletter: thanks to New England Drupal Camp for a $1,781 donation, DDEV v1.25.6 with PHP 8.6.0 and a form for `ddev config`, quickstarts for Laravel Go and Laravel Rust, a DDEV GUI and new defaults coming in v1.26.0, Apple Container and Kiri support, ten years of DDEV in February, new add-ons for TYPO3 sync, SQL sync, and php-debugger, and tutorials and talks from around the web."
 author: Randy Fay
 featureImage:
   src: "/img/blog/2026/12/nedcamp-check.jpg"
@@ -9,6 +9,8 @@ featureImage:
 categories:
   - Newsletters
 ---
+
+Thank you, [New England Drupal Camp↗](https://nedcamp.org/)! NEDCamp presented the DDEV Foundation with a $1,781 donation at the camp on November 14, the check in the photo above, and is now a featured sponsor. NEDCamp [announced it on LinkedIn↗](https://www.linkedin.com/posts/nedcamp2026-nedcamp-ddev-share-7529310180203712514-SxUY/), thanking its sponsors, attendees, and volunteers for making it possible and encouraging others to support DDEV too.
 
 What happened around DDEV in November and early December:
 
@@ -60,7 +62,7 @@ People have been building interfaces on top of the DDEV CLI for years, and they 
 
 ## Ten Years of DDEV
 
-The first commit in the DDEV repository is dated [February 3, 2017↗](https://github.com/ddev/ddev/commit/c8f946d4fa72996c19e9d1a796f66549699e4c8f), so DDEV turns ten in February. REPLACE_ME: what we're planning for the anniversary, and how the community can join in (stories, photos, the oldest DDEV project you still run).
+The first commit in the DDEV repository is dated [February 3, 2017↗](https://github.com/ddev/ddev/commit/c8f946d4fa72996c19e9d1a796f66549699e4c8f), so DDEV turns ten in February. We want to celebrate with the community, and we'd like your ideas for how. Post them in [Discord↗](/s/discord) or [GitHub Discussions↗](https://github.com/orgs/ddev/discussions), and send your DDEV stories along with them: how you started using DDEV, the oldest project you still run with it, or a photo from a camp or meetup.
 
 ## Add-on Alley
 
@@ -73,15 +75,14 @@ The first commit in the DDEV repository is dated [February 3, 2017↗](https://g
 
 - [Steffen Maechtel↗](https://github.com/steffenmaechtel) fixed custom commands losing their group-write bit and ACLs in v1.25.6, and wrote [Giving an AI Agent Its Own Linux User (Without Breaking DDEV)](giving-an-ai-agent-its-own-linux-user.md) about running a coding agent as its own user on WSL2.
 - [Atesca↗](https://github.com/Atesca) found that PHP files in denied directories could still run, so v1.25.6 now puts the nginx deny rules before the PHP location.
-- [New England Drupal Camp↗](https://nedcamp.org/) made a $1,781 donation to the DDEV Foundation in November and is now a featured sponsor. NEDCamp [announced it on LinkedIn↗](https://www.linkedin.com/posts/nedcamp2026-nedcamp-ddev-share-7529310180203712514-SxUY/), thanking NEDCamp's sponsors, attendees, and volunteers for making it possible and encouraging others to support DDEV too. Thank you!
 
 ## Reading List
 
 Drupal:
 
+- [Deploying Drupal: a new book on shipping Drupal sites↗](https://www.velir.com/news/2026/11/30/deploying-drupal-a-new-book-on-shipping-drupal-sites): Kevin Quillen of Velir announces his book [Deploying Drupal↗](https://deployingdrupal.com/), out December 15 on Leanpub, Lulu, and Amazon. It starts with DDEV on your machine (chapter 1 is "Deploying DDEV"), where you lint, analyze, test, and build the project, then runs the same checks in GitHub Actions on every pull request, deploys to Acquia, Pantheon, Upsun, or your own server, and smoke-tests production with Playwright. The examples use Drupal 12 and apply to Drupal 10 and 11.
 - [Rick and Migraty↗](https://gitlab.com/davidjguru/rick-and-migraty) by David Rodríguez (davidjguru) is a Drupal 11 migration playground that imports Rick and Morty data into custom entities, set up to clone and run with `ddev start`.
 - [Beyond Batch and Queue: Temporal integration with Drupal↗](https://www.tag1.com/blog/temporal-integration-with-drupal/) by Károly Négyesi of Tag1 runs the Temporal workflow engine next to Drupal with the `tag1consulting/ddev-temporalio` add-on.
-- [Deploying Drupal: a new book on shipping Drupal sites↗](https://www.velir.com/news/2026/11/30/deploying-drupal-a-new-book-on-shipping-drupal-sites) from Velir. REPLACE_ME: author, and how the book uses DDEV.
 
 WordPress:
 
@@ -111,7 +112,7 @@ Docker providers:
 ## Watch Party
 
 - [Advanced coder.ddev.com Techniques](coder-ddev-com-contributor-training.md): the November 11 contributor training on Drupal issue workspaces, the `freeform` template, the Coder CLI and SSH, and running Claude Code in an isolated cloud workspace. Recording and slides are in the post.
-- [First Look at MCP Server in Drupal CMS↗](https://www.youtube.com/watch?v=0UV0S286UAw&t=317s) from WebWash. REPLACE_ME: one clause on what happens with DDEV at 5:17.
+- [First Look at MCP Server in Drupal CMS↗](https://www.youtube.com/watch?v=0UV0S286UAw&t=317s) from WebWash is a live stream that sets up the MCP Server module on a local DDEV site, which skips the OAuth setup a remote site needs. Claude Code then connects to the site through Drush, creates a content type with fields and test content, and builds pages in Drupal Canvas.
 
 ---
 
@@ -119,7 +120,8 @@ Docker providers:
 
 - REPLACE_ME: board meeting summary.
 - REPLACE_ME: planning for 2027.
-- The next DDEV advisory group meeting, open to everybody, is in January and runs **two hours** at a **new time**: **REPLACE_ME date and time US Mountain / US Eastern / CET**. REPLACE_ME: why it is longer and what it will cover. The agenda will be in [GitHub Discussions↗](https://github.com/orgs/ddev/discussions). We love to hear from our community!
+- The next DDEV advisory group meeting, open to everybody, is **January 13, 2027, 9:00–11:00 AM US Mountain / 11:00 AM–1:00 PM US Eastern / 17:00–19:00 CET**, an hour later than usual. It's our annual two-hour meeting, where we review 2026 and talk through plans for 2027.
+  [Add to Google Calendar](https://calendar.google.com/calendar/render?action=TEMPLATE&text=DDEV%20Annual%20Review%20and%20Planning%3A%20Board%20and%20Advisory%20Group&dates=20270113T160000Z/20270113T180000Z&details=DDEV%20Annual%20Review%20and%20Planning%3A%20Board%20and%20Advisory%20Group%0ALink%3A%20https%3A%2F%2Fus02web.zoom.us%2Fj%2F7315692237%3Fpwd%3DRHR6NUkwb0g5WXIzS2NOcXRucCthZz09%0AMeeting%20ID%3A%20731%20569%202237%0APasscode%3A%2012345&location=Online&trp=true) • See the [agenda](https://github.com/orgs/ddev/discussions/9294). We love to hear from our community!
 
 ---
 
@@ -129,7 +131,7 @@ We so appreciate all of you supporting the project!
 
 **October 2026**: ~$10,239/month (85.3% of goal)
 
-**November 2026**: ~$REPLACE_ME/month (REPLACE_ME% of goal)
+**November 2026**: ~$10,368/month (86.4% of goal)
 
 If DDEV has helped your team, consider sponsoring. → [Become a sponsor↗](/sponsor)
 
