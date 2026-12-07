@@ -15,6 +15,7 @@ import {
   getDatabaseTypes,
   getMonthlyUserHistory,
   getPhpVersions,
+  getPullUsage,
   toPercentageRows,
   withTimezoneOffsets,
   useSampleData as amplitudeUsesSampleData,
@@ -62,11 +63,11 @@ const linuxDockerProviders = await getAmplitudeChart(
 const macosArchitecture = await getAmplitudeChart(
   AMPLITUDE_CHARTS.macosArchitecture
 )
-// These two are the ad hoc queries; see comment above.
+// These are ad hoc queries; see comment above.
 const phpVersions = await getPhpVersions()
 const databaseTypes = await getDatabaseTypes()
+const ddevPull = await getPullUsage()
 const addOns = await getAmplitudeChart(AMPLITUDE_CHARTS.addOns)
-const ddevPull = await getAmplitudeChart(AMPLITUDE_CHARTS.ddevPull)
 const versions = await getAmplitudeChart(AMPLITUDE_CHARTS.versions)
 const timezones = await getAmplitudeChart(AMPLITUDE_CHARTS.timezones)
 
@@ -250,9 +251,9 @@ const sponsorshipGoal = sponsorshipData?.current_goal
             <section class="my-12">
               <SectionHeading title="DDEV Commands" />
               <p class="my-4 dark:text-slate-300">
-                Total invocations of built-in <code>ddev</code> commands over the
-                past week. Counts for commands like <code>exec</code> and{" "}
-                <code>drush</code> are inflated by scripting and automated
+                Total invocations of built-in <code>ddev</code> commands in the
+                most recent finished week. Counts for commands like{" "}
+                <code>exec</code> and <code>drush</code> are inflated by scripting and automated
                 workflows. Expand below for the full list of documented commands
                 with usage.
               </p>
@@ -521,13 +522,11 @@ const sponsorshipGoal = sponsorshipData?.current_goal
               <p class="my-4 dark:text-slate-300">
                 Usage of DDEV's bundled <a href="https://docs.ddev.com/en/stable/users/providers/">
                   hosting provider integrations
-                </a> for <code>ddev pull</code>. Many other integrations exist as
-                custom or add-on providers and aren't reflected here.
+                </a> for <code>ddev pull</code> over the last 13 finished weeks.
+                Many other integrations exist as custom or add-on providers and
+                aren't reflected here.
               </p>
-              <UsageStatChart
-                rows={toPercentageRows(ddevPull, "segmentation")}
-                valueFormat="count"
-              />
+              <UsageStatChart rows={ddevPull.rows} valueFormat="count" />
               {AMPLITUDE_SHARE_LINKS.ddevPull && (
                 <p class="mt-2 text-sm">
                   <a

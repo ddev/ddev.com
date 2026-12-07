@@ -9,6 +9,7 @@ import {
   getSampleCommandUsage,
   getSampleMonthlyUserHistory,
   getSampleProjectProperty,
+  getSamplePullUsage,
 } from "./amplitude-sample-data"
 
 dotenv.config()
@@ -22,6 +23,7 @@ export const AMPLITUDE_CHARTS = {
   linuxDockerProviders: "39z7c3sh",
   macosArchitecture: "mdfdgo7k",
   addOns: "3iqv1isv",
+  // Only for its share link; the page's numbers come from getPullUsage().
   ddevPull: "3amvlqjp",
   versions: "p2qwr8n6",
   timezones: "s42r2mvx",
@@ -592,13 +594,126 @@ export const DDEV_COMMANDS: readonly string[] = [
   "yarn",
 ]
 
+// The bundled `ddev pull` providers counted by getPullUsage().
+const PULL_PROVIDER_PATHS = [
+  "ddev pull acquia",
+  "ddev pull lagoon",
+  "ddev pull pantheon",
+  "ddev pull platform",
+  "ddev pull upsun",
+]
+
 /**
- * Gets total invocations per ddev command over the last 7 days, via an ad hoc
- * Events Segmentation query on the "Command" event grouped by "Command Name",
- * then filtered to DDEV_COMMANDS. Done in code (rather than an Amplitude saved
- * chart's allow-list) so the filter is version-controlled and reviewable, and
- * stays a single source of truth. Percentages are relative to the displayed
- * (documented) commands only.
+ * The `weeks` most recent finished Sunday-to-Saturday weeks, as YYYYMMDD
+ * strings. A week counts as finished 7 days after it ends. DDEV v1.25.6+
+ * sends a week's `Command Summary` events (timestamped on that week's
+ * Thursday) on each device's first run of a later week, so they only start
+ * arriving on the Monday after the week, and need several days after that.
+ */
+function finishedWeeksRange(weeks: number): { start: string; end: string } {
+  const dayMs = 24 * 60 * 60 * 1000
+  const cutoff = new Date(Date.now() - 7 * dayMs)
+  const end = new Date(
+    cutoff.getTime() - ((cutoff.getUTCDay() + 1) % 7) * dayMs
+  )
+  const start = new Date(end.getTime() - (7 * weeks - 1) * dayMs)
+  const toYyyymmdd = (date: Date) =>
+    date.toISOString().slice(0, 10).replace(/-/g, "")
+  return { start: toYyyymmdd(start), end: toYyyymmdd(end) }
+}
+
+// Runs an Events Segmentation query with an inline group_by and returns each
+// group's value over the whole range.
+async function getSegmentationGroups(
+  params: Record<string, string>
+): Promise<Map<string, number>> {
+  const response = await fetch(
+    `https://amplitude.com/api/2/events/segmentation?${new URLSearchParams(params).toString()}`,
+    {
+      headers: { Authorization: authHeader() },
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Amplitude segmentation request failed: HTTP ${response.status}`
+    )
+  }
+
+  const { data } = await response.json()
+  const groups = new Map<string, number>()
+  // Inline group_by returns seriesLabels as [groupIndex, label] pairs.
+  data.seriesLabels.forEach(
+    (entry: string | [number, string], index: number) => {
+      const label = Array.isArray(entry) ? entry[1] : entry
+      groups.set(label, data.seriesCollapsed[index]?.[0]?.value ?? 0)
+    }
+  )
+  return groups
+}
+
+/**
+ * Counts ddev command runs grouped by an event property ("Command Name" or
+ * "Command Path") over finished weeks. DDEV v1.25.4 and older send one
+ * `Command` event per run; v1.25.6+ sends one weekly `Command Summary` per
+ * command, with the number of runs in `Count`. A release sends only one of
+ * the two, so adding them doesn't double-count.
+ */
+async function getCommandRuns(
+  property: string,
+  options: { weeks: number; allowed: Set<string>; filters?: object[] }
+): Promise<PropertyBreakdown> {
+  const { start, end } = finishedWeeksRange(options.weeks)
+  const filters = options.filters ?? []
+  const range = { start, end, i: "1", limit: "1000" }
+
+  const runs = await getSegmentationGroups({
+    ...range,
+    e: JSON.stringify({
+      event_type: "Command",
+      filters,
+      group_by: [{ type: "event", value: property }],
+    }),
+    m: "totals",
+  })
+  // With m=sums, the first group_by is the summed property and the second
+  // is the grouping.
+  const summaryRuns = await getSegmentationGroups({
+    ...range,
+    e: JSON.stringify({
+      event_type: "Command Summary",
+      filters,
+      group_by: [
+        { type: "event", value: "Count" },
+        { type: "event", value: property },
+      ],
+    }),
+    m: "sums",
+  })
+  for (const [label, count] of summaryRuns) {
+    runs.set(label, (runs.get(label) ?? 0) + count)
+  }
+
+  const counts = [...runs]
+    .map(([label, count]) => ({ label, count }))
+    .filter((row) => options.allowed.has(row.label) && row.count > 0)
+  const grandTotal = counts.reduce((sum, row) => sum + row.count, 0)
+
+  return {
+    rows: counts
+      .map((row) => ({
+        ...row,
+        percent: grandTotal ? (row.count / grandTotal) * 100 : 0,
+      }))
+      .sort((a, b) => b.count - a.count),
+  }
+}
+
+/**
+ * Gets runs per ddev command in the most recent finished week, filtered to
+ * DDEV_COMMANDS. Done in code (rather than an Amplitude saved chart's
+ * allow-list) so the filter is version-controlled and reviewable.
+ * Percentages are relative to the displayed (documented) commands only.
  */
 export async function getCommandUsage(): Promise<PropertyBreakdown | null> {
   const cacheFilename = "amplitude-command-usage.json"
@@ -612,61 +727,44 @@ export async function getCommandUsage(): Promise<PropertyBreakdown | null> {
     return useSampleData ? getSampleCommandUsage() : null
   }
 
-  const end = new Date()
-  const start = new Date(end.getTime() - 7 * 24 * 60 * 60 * 1000)
-  const toYyyymmdd = (date: Date) =>
-    date.toISOString().slice(0, 10).replace(/-/g, "")
-
-  const params = new URLSearchParams({
-    e: JSON.stringify({
-      event_type: "Command",
-      group_by: [{ type: "event", value: "Command Name" }],
-    }),
-    start: toYyyymmdd(start),
-    end: toYyyymmdd(end),
-    i: "1",
-    m: "totals",
-    limit: "1000",
+  const breakdown = await getCommandRuns("Command Name", {
+    weeks: 1,
+    allowed: new Set(DDEV_COMMANDS),
   })
 
-  const response = await fetch(
-    `https://amplitude.com/api/2/events/segmentation?${params.toString()}`,
-    {
-      headers: { Authorization: authHeader() },
-    }
-  )
+  putCache(cacheFilename, JSON.stringify(breakdown))
 
-  if (!response.ok) {
-    throw new Error(
-      `Amplitude segmentation request failed: HTTP ${response.status}`
-    )
+  return breakdown
+}
+
+/**
+ * Gets `ddev pull` runs per bundled hosting provider over the 13 most recent
+ * finished weeks (about 3 months, since pulls are infrequent).
+ */
+export async function getPullUsage(): Promise<PropertyBreakdown | null> {
+  const cacheFilename = "amplitude-pull-usage.json"
+  const cachedData = getCache(cacheFilename)
+
+  if (cachedData) {
+    return cachedData
   }
 
-  const { data } = await response.json()
-  const allowed = new Set(DDEV_COMMANDS)
-  // Inline group_by returns seriesLabels as [groupIndex, label] pairs.
-  const counts = data.seriesLabels
-    .map((entry: string | [number, string], index: number) => ({
-      label: Array.isArray(entry) ? entry[1] : entry,
-      count: data.seriesCollapsed[index]?.[0]?.value ?? 0,
-    }))
-    .filter(
-      (row: { label: string; count: number }) =>
-        allowed.has(row.label) && row.count > 0
-    )
-  const grandTotal = counts.reduce(
-    (sum: number, row: { count: number }) => sum + row.count,
-    0
-  )
-
-  const breakdown: PropertyBreakdown = {
-    rows: counts
-      .map((row: { label: string; count: number }) => ({
-        ...row,
-        percent: grandTotal ? (row.count / grandTotal) * 100 : 0,
-      }))
-      .sort((a: PercentageRow, b: PercentageRow) => b.count - a.count),
+  if (!amplitudeCredentialsSet) {
+    return useSampleData ? getSamplePullUsage() : null
   }
+
+  const breakdown = await getCommandRuns("Command Path", {
+    weeks: 13,
+    allowed: new Set(PULL_PROVIDER_PATHS),
+    filters: [
+      {
+        subprop_type: "event",
+        subprop_key: "Command Path",
+        subprop_op: "is",
+        subprop_value: PULL_PROVIDER_PATHS,
+      },
+    ],
+  })
 
   putCache(cacheFilename, JSON.stringify(breakdown))
 
