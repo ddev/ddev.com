@@ -50,7 +50,7 @@ Add these in GitHub repository settings → Secrets and variables → Actions:
 The workflows run automatically for PRs from forks only:
 
 - Build: `opened`, `synchronize`, `reopened`, `ready_for_review`
-- Deploy: after each successful build, and on `closed` (through `pull_request_target`) to add a closing note
+- Deploy: after each successful build, through `workflow_run`
 
 ## Security Features
 
@@ -70,7 +70,7 @@ The workflows run automatically for PRs from forks only:
 ### Access Controls
 
 - Only processes PRs from forked repositories
-- Builds on `pull_request`, so fork code never runs with secrets; `pull_request_target` is used only for the closing note, which checks out no code
+- Builds on `pull_request`, so fork code never runs with secrets
 - Separates untrusted code execution from credential access
 
 ## Workflow Behavior
