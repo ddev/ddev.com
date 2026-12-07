@@ -6,8 +6,6 @@ on:
   workflow_run:
     workflows: ["Cloudflare Pages preview (forked PRs) - Build"]
     types: [completed]
-  pull_request_target:
-    types: [closed]
 
 permissions:
   contents: read
@@ -19,7 +17,6 @@ jobs:
     name: Deploy preview to Cloudflare Pages
     # Only run when the build succeeded and the PR came from a fork (not same repo).
     if: |
-      github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name != github.repository
     runs-on: ubuntu-latest
@@ -108,21 +105,3 @@ jobs:
                 body,
               });
             }
-
-  closed-note:
-    name: Note on PR close
-    # pull_request_target is safe here: no code from the fork is checked out or executed.
-    if: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.fork == true && github.event.action == 'closed' }}
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-    steps:
-      - uses: actions/github-script@v9
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: 'PR closed. The Cloudflare Pages preview is no longer updated.',
-            });

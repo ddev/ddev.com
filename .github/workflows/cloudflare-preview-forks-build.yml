@@ -1,6 +1,5 @@
-# Build job for fork PRs. Uses pull_request (NOT pull_request_target) so it runs
-# with no access to repository secrets. Untrusted fork code is safe to execute here.
-# The deploy job in cloudflare-preview-forks-deploy.yml picks up the artifact.
+# Build job for fork PRs. It runs on pull_request, so fork code gets no secrets.
+# cloudflare-preview-forks-deploy.yml deploys the artifact it uploads.
 name: Cloudflare Pages preview (forked PRs) - Build
 
 on:
