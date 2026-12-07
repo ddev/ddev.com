@@ -38,7 +38,7 @@ The DDEV docs now have quickstarts for the first betas of [Laravel Go↗](https:
 
 ## Coming Docker Providers: Apple Container and Kiri
 
-Two new experimental Docker providers for macOS have support in DDEV's `main` branch, and it will be in the next release:
+Two new experimental Docker providers for macOS have support in DDEV's `main` branch, and both will be in the next release:
 
 - [Apple Container↗](https://github.com/apple/container), Apple's own runtime, which runs each container in its own lightweight VM. DDEV reaches it through [socktainer↗](https://github.com/socktainer/socktainer), which serves a Docker-compatible API. It needs macOS 26 or later on Apple silicon, and support is incomplete, since Apple Container never set out to be Docker-compatible. It landed in [ddev/ddev#8656↗](https://github.com/ddev/ddev/pull/8656).
 - [Kiri↗](https://github.com/libracoder/kiri), a new free runtime that serves the Docker API and runs containers in one small Linux VM. Kiri 0.3.0 fixed the problems that kept DDEV projects from starting, so DDEV v1.25.6 already works with it. [ddev/ddev#9167↗](https://github.com/ddev/ddev/pull/9167) makes DDEV detect Kiri as its own provider, so `ddev version` shows `docker-platform kiri`. We've tested it on Apple silicon, not yet on Intel Macs, Linux, or Windows.
