@@ -73,15 +73,6 @@
     "github": "centarro"
   },
   {
-    "name": "Fame Helsinki",
-    "type": "standard",
-    "logo": "/logos/fame-logo.svg",
-    "darklogo": "/logos/fame-darkmode.svg",
-    "squareLogo": "/logos/fame-square.svg",
-    "url": "https://www.fame.fi/",
-    "github": "FameHelsinki"
-  },
-  {
     "name": "Gizra",
     "type": "standard",
     "logo": "/logos/gizra.svg",
@@ -196,15 +187,6 @@
     "squareLogo": "/logos/amedick-sommer-square.svg",
     "url": "https://www.amedick-sommer.de/",
     "github": "AmedickSommer"
-  },
-  {
-    "name": "NPO Applications GmbH",
-    "type": "standard",
-    "logo": "/logos/npo-applications.svg",
-    "darklogo": "/logos/npo-applications-dark.svg",
-    "squareLogo": "/logos/npo-applications-square.png",
-    "url": "https://www.npo-applications.de/",
-    "github": "NPO-Applications-GmbH"
   },
   {
     "name": "Pottkinder GmbH",
