@@ -1,6 +1,8 @@
 ---
 title: "Upsun Completes DDEV Trademark Transfer to the DDEV Foundation - THANK YOU!"
 pubDate: 2026-05-19
+modifiedDate: 2026-12-09
+modifiedComment: "Upsun's sponsorship of the DDEV Foundation ended at the end of December 2026."
 summary: Upsun has completed the transfer of the DDEV trademark to the DDEV Foundation, a milestone for DDEV's long-term independence.
 author: Randy Fay
 featureImage:
@@ -9,6 +11,10 @@ featureImage:
 categories:
   - Announcements
   - Community
+---
+
+**Update (2026-12-09)**: Upsun's sponsorship of the DDEV Foundation ended at the end of December 2026. We're grateful for their years of generous support and for the donation of the DDEV trademark described below. See the [sponsor page](/sponsor) for current sponsorship.
+
 ---
 
 We're thrilled and thankful to announce that [Upsun](https://upsun.com/) has completed the transfer of the DDEV trademarks to the [DDEV Foundation](/foundation).
