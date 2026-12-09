@@ -13,7 +13,7 @@ categories:
   - Community
 ---
 
-**Update (2026-12-09)**: Upsun's sponsorship of the DDEV Foundation ended at the end of December 2026. We're grateful for their years of generous support and for the donation of the DDEV trademark described below. See the [sponsor page](/sponsor) for current sponsorship.
+**Update (2026-12-09)**: Upsun's sponsorship of the DDEV Foundation [ended at the end of December 2026](upsun-sponsorship-ends.md). We're grateful for their years of generous support and for the donation of the DDEV trademark described below. See the [sponsor page](/sponsor) for current sponsorship.
 
 ---
 
