@@ -324,5 +324,21 @@
     "logo": "/logos/nedcamp.svg",
     "darklogo": "/logos/nedcamp-dark.svg",
     "url": "https://nedcamp.org/"
+  },
+  {
+    "name": "Liip",
+    "type": "standard",
+    "logo": "/logos/liip.svg",
+    "darklogo": "/logos/liip-dark.svg",
+    "url": "https://www.liip.ch/",
+    "github": "liip"
+  },
+  {
+    "name": "Full Fat Things",
+    "type": "standard",
+    "logo": "/logos/full-fat-things.svg",
+    "darklogo": "/logos/full-fat-things-dark.svg",
+    "url": "https://www.fullfatthings.com/",
+    "github": "fullfatthings"
   }
 ]
