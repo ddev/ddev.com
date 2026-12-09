@@ -12,7 +12,7 @@ categories:
   - Community
 ---
 
-**Update (2026-12-09)**: Upsun's sponsorship of the DDEV Foundation, described below as continuing at $1000/month, ended at the end of December 2026. We're thankful for their generous support over many years and for their donation of the DDEV trademark to the Foundation. Replacing that $1000/month is the next gap to fill; see the [sponsor page](/sponsor) to help.
+**Update (2026-12-09)**: Upsun's sponsorship of the DDEV Foundation, described below as continuing at $1000/month, [ended at the end of December 2026](upsun-sponsorship-ends.md). We're thankful for their generous support over many years and for their donation of the DDEV trademark to the Foundation. Replacing that $1000/month is the next gap to fill; see the [sponsor page](/sponsor) to help.
 
 **Update (2026-07-25)**: You filled the gap. This post projected sponsorship dropping to about 53% of goal in January 2026; instead it recovered to about $9,900/month, or 83% of the $12,000/month goal, and Upsun [completed the transfer of the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md). Thank you to everyone who stepped up. The work isn't finished — the remaining gap is described in [Let's Fully Fund Maintainer Stas](lets-fund-stas-maintainer.md), and the [sponsor page](/sponsor) always shows the live total. The appeal below is from December 2025.
 

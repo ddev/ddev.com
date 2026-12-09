@@ -12,7 +12,7 @@ categories:
   - Announcements
 ---
 
-Update 2026-12-09: Platform.sh, now Upsun, [transferred the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md) in May 2026, and its sponsorship of the DDEV Foundation ended at the end of December 2026. We're thankful for their generous support over the years.
+Update 2026-12-09: Platform.sh, now Upsun, [transferred the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md) in May 2026, and its sponsorship of the DDEV Foundation [ended at the end of December 2026](upsun-sponsorship-ends.md). We're thankful for their generous support over the years.
 
 Update 2025-01-07: Platform.sh has [changed its generous support](platform-sh-ddev-funding-changes.md).
 
