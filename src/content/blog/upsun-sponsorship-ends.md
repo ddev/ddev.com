@@ -11,7 +11,7 @@ categories:
   - Community
 ---
 
-**TL;DR** [Upsun](https://upsun.com) (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. That's about $1,160/month leaving our budget in January, and we're asking you to help replace it.
+**TL;DR** [Upsun](https://upsun.com) (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. We thank them for wonderful years of support. But that's about $1,160/month leaving our budget in January, and we're asking you to help replace it.
 
 ## Thank You, Upsun
 
@@ -19,8 +19,7 @@ It's hard to overstate what Platform.sh, now Upsun, has done for DDEV:
 
 - When we were close to losing the right to use the name "DDEV", they [acquired the trademark](platform-sh-becomes-a-lead-sponsor-of-ddev.md) and kept the project under its own name.
 - From 2022 they were DDEV's lead sponsor, employing me to work on DDEV.
-- In 2025 they [changed their approach](platform-sh-ddev-funding-changes.md) to funding the DDEV Foundation directly, and transferred the `ddev.com` and `ddev.site` domains to it.
-- In December 2025 they [lowered their sponsorship](upsun-thank-you-new-sponsors-needed.md) to €1,000/month, and kept it there through 2026.
+- In 2025 they [changed their approach](platform-sh-ddev-funding-changes.md) to funding the DDEV Foundation directly, and transferred the `ddev.com` and `ddev.site` domains to it. Later, they lowered support level again.
 - In May 2026 they [finished transferring the DDEV trademark](upsun-trademark-transfer-complete.md) to the Foundation, with no strings attached.
 
 Sponsors' priorities change, and we've seen this coming as Upsun's support stepped down over the last two years. What matters is that they leave DDEV in good shape: the Foundation owns the name and the domains, and the project is governed by its community. Thank you, Upsun, for years of generous support.
