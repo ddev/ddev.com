@@ -2,7 +2,7 @@
 title: "Platform.sh becomes a Lead Sponsor of DDEV!"
 pubDate: 2022-05-27
 modifiedDate: 2026-12-09
-modifiedComment: "Platform.sh, now Upsun, ended its sponsorship of the DDEV Foundation at the end of December 2026, after donating the DDEV trademark to the Foundation."
+modifiedComment: "Platform.sh, now Upsun, ends its sponsorship of the DDEV Foundation at the end of December 2026, after donating the DDEV trademark to the Foundation."
 summary: Announcement of Platform.sh’s commitment to sponsoring DDEV development.
 author: Randy Fay
 featureImage:
@@ -12,7 +12,7 @@ categories:
   - Announcements
 ---
 
-Update 2026-12-09: Platform.sh, now Upsun, [transferred the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md) in May 2026, and its sponsorship of the DDEV Foundation [ended at the end of December 2026](upsun-sponsorship-ends.md). We're thankful for their generous support over the years.
+Update 2026-12-09: Platform.sh, now Upsun, [transferred the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md) in May 2026, and its sponsorship of the DDEV Foundation [ends at the end of December 2026](upsun-sponsorship-ends.md). We're thankful for their generous support over the years.
 
 Update 2025-01-07: Platform.sh has [changed its generous support](platform-sh-ddev-funding-changes.md).
 
