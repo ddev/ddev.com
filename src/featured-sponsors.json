@@ -1,14 +1,5 @@
 [
   {
-    "name": "Upsun",
-    "type": "major",
-    "logo": "/logos/upsun.svg",
-    "darklogo": "/logos/upsun-darkmode.svg",
-    "squareLogo": "/logos/upsun-square.svg",
-    "url": "https://upsun.com",
-    "isLeading": false
-  },
-  {
     "name": "Tag1",
     "type": "major",
     "logo": "/logos/tag1.svg",
