@@ -26,9 +26,9 @@ Sponsors' priorities change, and we've seen this coming as Upsun's support stepp
 
 ## Where This Leaves Us
 
-The [sponsorship data](/s/sponsorship-data.json) behind the [sponsor page](/sponsor) shows about $10,370/month in recurring sponsorship today, 86% of the DDEV Foundation's $12,000/month goal. Without Upsun, that drops to about $9,200/month, or 77%, in January.
+The [sponsorship data](/s/sponsorship-data.json) behind the [sponsor page](/sponsor) already leaves Upsun out: about $9,200/month in recurring sponsorship, 77% of the DDEV Foundation's $12,000/month goal. With Upsun, it was about $10,370/month, or 86%.
 
-You've done this before. When Upsun lowered its sponsorship a year ago, we projected sponsorship would fall to 53% of goal. Instead, you brought it back to 83% by July and to 86% now. Thank you to everyone who stepped up.
+You've done this before. When Upsun lowered its sponsorship a year ago, we projected sponsorship would fall to 53% of goal. Instead, you brought it back to 83% by July and to 86% before this change. Thank you to everyone who stepped up.
 
 The goal covers both maintainers, Stas Zhuk and me. Stas has been working on DDEV full-time since 2024, and as described in [the post about funding Stas](lets-fund-stas-maintainer.md), his role still isn't paid for by sponsorship alone. Losing Upsun widens that gap to about $2,800/month.
 
