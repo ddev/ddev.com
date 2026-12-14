@@ -76,6 +76,13 @@ I built most of the following on an `alpha` branch over the last few months, and
 
 If one of these matters to you, a comment or a test on the pull request helps it land sooner.
 
+## Documentation and a New Marketplace Page
+
+With this many new features, the README and the Marketplace page no longer describe the plugin well. Once the feature PRs above are merged, two documentation tasks follow:
+
+- A documentation site for the plugin, built with [Zensical](https://zensical.org/) and published on GitHub Pages with each stable release ([#581](https://github.com/ddev/ddev-intellij-plugin/issues/581)). It will cover installation and supported IDEs, a guide with screenshots for each feature, a settings reference, troubleshooting for binary detection and WSL2, and the release channels.
+- An updated [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/18813-ddev-integration) ([#580](https://github.com/ddev/ddev-intellij-plugin/issues/580)), with a current feature list, new screenshots of the current JetBrains UI, a link to the documentation site, and a new introduction video to replace the old one.
+
 ## Try Prereleases
 
 Prereleases are published to the JetBrains Marketplace beta and alpha channels. To get them, open **Settings → Plugins**, click the gear icon, choose **Manage Plugin Repositories**, and add one of these URLs:
