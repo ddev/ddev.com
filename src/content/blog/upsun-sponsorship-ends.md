@@ -1,6 +1,6 @@
 ---
 title: "Thank You, Upsun. Now Help Us Close a $2,800/Month Gap"
-pubDate: 2026-12-09
+pubDate: 2026-12-14
 summary: Upsun (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. Thank you, Upsun. That leaves DDEV about $2,800/month short of its goal, and we need your help to close the gap.
 author: Randy Fay
 featureImage:
@@ -11,7 +11,7 @@ categories:
   - Community
 ---
 
-**TL;DR** [DDEV](/) is the open-source, Docker-based local development environment for PHP, Node.js, and other web projects, used by more than 27,000 developers and funded by sponsors through the [DDEV Foundation](/foundation). [Upsun](https://upsun.com) (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026, and we thank them for years of support. Without them, sponsorship is at 77% of our $12,000/month goal, about $2,800/month short. That's 28 organizations at $100/month, or about 1 in 100 of DDEV's 27,000+ active developers giving $10/month. [Sponsor DDEV](/sponsor).
+**TL;DR** [DDEV](/) is the open-source, Docker-based local development environment for PHP, Node.js, and other web projects, used by more than 27,000 developers and funded by sponsors through the [DDEV Foundation](/foundation). [Upsun](https://upsun.com) (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026, and we thank them for years of support. Without them, sponsorship is at 77% of our $12,000/month goal, about $2,800/month short. That's 28 organizations at $100/month, or about 1 in 100 of those developers giving $10/month. [Sponsor DDEV](/sponsor).
 
 ## Thank You, Upsun
 
@@ -28,7 +28,7 @@ The [sponsorship data](/s/sponsorship-data.json) behind the [sponsor page](/spon
 
 You've done this before. When Upsun lowered its sponsorship a year ago, we projected sponsorship would fall to 53% of goal. Instead, you brought it back to 83% by July and to 86% before this change. Thank you to everyone who stepped up.
 
-The goal covers both maintainers, Stas Zhuk and me. Stas has been working on DDEV full-time since 2024, and as described in [the post about funding Stas](lets-fund-stas-maintainer.md), his role still isn't paid for by sponsorship alone. Losing Upsun widens that gap to about $2,800/month.
+The goal covers both maintainers, Stas Zhuk and me. Stas has been working on DDEV full-time since 2024, and as described in [the post about funding Stas](lets-fund-stas-maintainer.md), his role still isn't paid for by sponsorship alone. Losing Upsun widens the gap to our goal to about $2,800/month.
 
 ## What This Means for DDEV Users
 
@@ -56,7 +56,7 @@ If your agency starts every project with `ddev start`, your daily work depends o
 
 If your team uses DDEV every day, your employer may be glad to sponsor it. Here's a message you can forward:
 
-> Our team uses DDEV for local development every day. Two maintainers keep it working, and it's funded by sponsors. Upsun's sponsorship ends this month, and DDEV is now about $2,800/month short of its goal. A $100/month sponsorship ($1,200/year, invoiced or by card) puts our logo in the DDEV README and on ddev.com. It also gives our whole team access to coder.ddev.com and a one-year Diffy Pro license worth $800. Details: https://ddev.com/sponsor
+> Our team uses DDEV for local development every day. Two maintainers keep it working, and it's funded by sponsors. Upsun's sponsorship ends at the end of December 2026, and DDEV is now about $2,800/month short of its goal. A $100/month sponsorship ($1,200/year, invoiced or by card) puts our logo in the DDEV README and on ddev.com. It also gives our whole team access to coder.ddev.com and a one-year Diffy Pro license worth $800. Details: https://ddev.com/sponsor
 
 [Contact us](/contact#sponsorship) to set up invoicing or talk through what works for your organization. The [sponsor page](/sponsor) and your daily `ddev start` show the live total, so you can watch the gap close.
 
