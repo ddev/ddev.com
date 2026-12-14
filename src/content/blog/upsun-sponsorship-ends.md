@@ -1,7 +1,7 @@
 ---
-title: "Thank You, Upsun: Their DDEV Sponsorship Ends This Month"
+title: "Thank You, Upsun. Now Help Us Close a $2,800/Month Gap"
 pubDate: 2026-12-09
-summary: Upsun (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. We're thankful for years of support and the DDEV trademark, and we need the community to fill the gap.
+summary: Upsun (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. Thank you, Upsun. That leaves DDEV about $2,800/month short of its goal, and we need your help to close the gap.
 author: Randy Fay
 featureImage:
   src: /img/blog/2025/12/upsun-ddev.png
@@ -11,18 +11,16 @@ categories:
   - Community
 ---
 
-**TL;DR** [Upsun](https://upsun.com) (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. We thank them for wonderful years of support. But that's about $1,160/month leaving our budget in January, and we're asking you to help replace it.
+**TL;DR** [DDEV](/) is the open-source, Docker-based local development environment for PHP, Node.js, and other web projects, used by more than 27,000 developers and funded by sponsors through the [DDEV Foundation](/foundation). [Upsun](https://upsun.com) (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026, and we thank them for years of support. Without them, sponsorship is at 77% of our $12,000/month goal, about $2,800/month short. That's 28 organizations at $100/month, or about 1 in 100 of DDEV's 27,000+ active developers giving $10/month. [Sponsor DDEV](/sponsor).
 
 ## Thank You, Upsun
 
 It's hard to overstate what Platform.sh, now Upsun, has done for DDEV:
 
-- When we were close to losing the right to use the name "DDEV", they [acquired the trademark](platform-sh-becomes-a-lead-sponsor-of-ddev.md) and kept the project under its own name.
-- From 2022 they were DDEV's lead sponsor, employing me to work on DDEV.
-- In 2025 they [changed their approach](platform-sh-ddev-funding-changes.md) to funding the DDEV Foundation directly, and transferred the `ddev.com` and `ddev.site` domains to it. Later, they lowered support level again.
-- In May 2026 they [finished transferring the DDEV trademark](upsun-trademark-transfer-complete.md) to the Foundation, with no strings attached.
+- When we were close to losing the right to use the name "DDEV", they [acquired the trademark](platform-sh-becomes-a-lead-sponsor-of-ddev.md), and in May 2026 they [donated it to the DDEV Foundation](upsun-trademark-transfer-complete.md) with no strings attached. They gave the Foundation the `ddev.com` and `ddev.site` domains too.
+- From 2022 they were DDEV's lead sponsor, first employing me to work on DDEV, then [funding the Foundation directly](platform-sh-ddev-funding-changes.md) from 2025.
 
-Sponsors' priorities change, and we've seen this coming as Upsun's support stepped down over the last two years. What matters is that they leave DDEV in good shape: the Foundation owns the name and the domains, and the project is governed by its community. Thank you, Upsun, for years of generous support.
+Sponsor priorities change. What matters is that Upsun leaves DDEV in good shape: the Foundation owns the name and the domains, and the project is governed by its community. Thank you, Upsun, for years of generous support.
 
 ## Where This Leaves Us
 
@@ -32,14 +30,34 @@ You've done this before. When Upsun lowered its sponsorship a year ago, we proje
 
 The goal covers both maintainers, Stas Zhuk and me. Stas has been working on DDEV full-time since 2024, and as described in [the post about funding Stas](lets-fund-stas-maintainer.md), his role still isn't paid for by sponsorship alone. Losing Upsun widens that gap to about $2,800/month.
 
+## What This Means for DDEV Users
+
+DDEV isn't in trouble. Sponsorship covers 77% of the goal, and the Foundation owns the DDEV name and domains. DDEV stays free and open source under the Apache 2.0 license. The [Upsun integration](https://docs.ddev.com/en/stable/users/providers/upsun/), including `ddev pull upsun`, keeps working, and we'll keep maintaining it, as we do for other hosting providers.
+
+## Why It Matters
+
+More than 27,000 developers use DDEV every month. In 2026, DDEV shipped seven releases, merged 822 pull requests not counting automated dependency updates, and closed 360 issues. Two maintainers review almost all of that work, keep DDEV current with new Docker, PHP, and database versions, and answer questions in issues and Discord.
+
+Sponsorship pays for that maintainer time. If the gap stays open, there's less of it: slower answers, slower releases, budget gaps that have to be renegotiated every year.
+
 ## How You Can Help
 
-If you or your organization depend on DDEV, now is a good time to start or increase a sponsorship:
+If you already sponsor DDEV, thank you! More than 240 people and organizations do. You can help close the gap by moving up one tier, asking your employer to take over or match your sponsorship, or sharing this post. Every [DDEV Advisory Group](https://github.com/orgs/ddev/discussions/categories/ddev-advisory-group) meeting includes a financial report, so you can see where the money goes.
 
-- **[GitHub Sponsors](/sponsor)**: any amount, personal or organizational, monthly or one-time.
-- **Invoiced sponsorship**: we work with your procurement process, monthly or annually.
-- **Support contracts**: priority support while funding the project.
+If you or your organization depend on DDEV, December is a good time to start or increase a sponsorship. If your organization is setting its 2027 budget, please put DDEV in it; an annual invoiced sponsorship is one payment you can plan for. If you're making year-end gifts, the [DDEV Foundation](/foundation) is a [US 501(c)(3) nonprofit](501c3.md), so US contributions may be tax-deductible.
 
-[Contact us](/contact) to set up invoicing or talk through what works for your organization, or join us in [Discord](/s/discord). The [sponsor page](/sponsor) always shows the live total, so you can watch the gap close.
+If your agency starts every project with `ddev start`, your daily work depends on two maintainers. Agencies like Tag1, i-gelb, safefive, Lullabot, b13, and [dozens of others](/#supporters) already sponsor DDEV. Join them.
+
+- **[GitHub Sponsors](/sponsor)**: any amount, monthly or one-time, by card.
+- **Invoiced sponsorship**: we invoice monthly or annually, in US dollars or euros, as a sponsorship or as a support contract, whichever your finance department prefers. We accept ACH, Wise, bank transfer (IBAN, SWIFT), and checks.
+- **Strategic sponsorship**: at $1,000/month, a maintainer joins your team's chat for direct help and support.
+
+## Ask Your Employer
+
+If your team uses DDEV every day, your employer may be glad to sponsor it. Here's a message you can forward:
+
+> Our team uses DDEV for local development every day. Two maintainers keep it working, and it's funded by sponsors. Upsun's sponsorship ends this month, and DDEV is now about $2,800/month short of its goal. A $100/month sponsorship ($1,200/year, invoiced or by card) puts our logo in the DDEV README and on ddev.com. It also gives our whole team access to coder.ddev.com and a one-year Diffy Pro license worth $800. Details: https://ddev.com/sponsor
+
+[Contact us](/contact#sponsorship) to set up invoicing or talk through what works for your organization. The [sponsor page](/sponsor) and your daily `ddev start` show the live total, so you can watch the gap close.
 
 _Claude Code assisted with editing for this post._
