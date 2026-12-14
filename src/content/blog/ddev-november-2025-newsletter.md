@@ -30,7 +30,6 @@ As the year winds down, it's time to get serious about 2026 planning 📋. We'll
 ## Community Video Tutorials
 
 - **Drupal CMS und Core für Projektentwicklung unter Windows 11 von Null installieren (German)**: Complete guide to installing Drupal CMS and Drupal Core for project development on Windows 11 from scratch [Watch on YouTube↗](https://www.youtube.com/watch?v=AwORq6A07pc)
-- **Drupal 11 für Entwickler:innen und Sitebuilder:innen (German)**: Udemy course for Drupal 11 developers and site builders [Enroll with coupon↗](https://www.udemy.com/course/drupal-11-fur-entwicklerinnen-und-sitebuilderinnen/?couponCode=MT251103G2)
 
 ## DDEV Training Continues
 
