@@ -4,8 +4,8 @@ pubDate: 2026-12-09
 summary: Upsun (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. Thank you, Upsun. That leaves DDEV about $2,800/month short of its goal, and we need your help to close the gap.
 author: Randy Fay
 featureImage:
-  src: /img/blog/2025/12/upsun-ddev.png
-  alt: Upsun and DDEV Logos
+  src: /img/blog/2026/12/upsun-thank-you.png
+  alt: '"Thank you, Upsun" with the Upsun and DDEV logos'
 categories:
   - Announcements
   - Community

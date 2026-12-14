@@ -1,8 +1,8 @@
 ---
 title: "Let's Fully Fund Maintainer Stas"
 pubDate: 2024-08-01
-modifiedDate: 2026-07-27
-modifiedComment: "Updated for 2026: Stas has been full-time on DDEV since 2024, but the role is only about 80% funded and sponsorship is at 83% of the $12,000/month goal; refreshed the Upsun funding history, Stas' contribution numbers, and the maintenance examples; updated feature image with a new photo of Stas wearing DDEV swag"
+modifiedDate: 2026-12-14
+modifiedComment: "Added a note that Upsun's sponsorship ends at the end of December 2026, which widens the gap to about $2,800/month. Earlier, updated for 2026: Stas has been full-time on DDEV since 2024, but the role is only about 80% funded and sponsorship is at 83% of the $12,000/month goal; refreshed the Upsun funding history, Stas' contribution numbers, and the maintenance examples; updated feature image with a new photo of Stas wearing DDEV swag"
 summary: "Let's fully fund DDEV maintainer Stas Zhuk"
 author: Randy Fay
 featureImage:
@@ -12,13 +12,15 @@ categories:
   - Announcements
 ---
 
+**Update (2026-12-14)**: Upsun's sponsorship of the DDEV Foundation [ends at the end of December 2026](upsun-sponsorship-ends.md). Sponsorship without Upsun is about $9,200/month, 77% of the $12,000/month goal, so the gap described below is now about $2,800/month.
+
 **Update (2026-07-27)**: You did it — mostly. Stas left client work behind and has been working on DDEV full-time since 2024, which is exactly what this post asked for. What hasn't caught up is the funding: his full-time maintainer role is only about 80% funded. Recurring sponsorship is about $9,900/month, or 83% of the DDEV Foundation's $12,000/month goal for both maintainers, leaving a gap of roughly $2,000/month. So the title still applies, just for a different reason: DDEV already depends on a full-time maintainer that the community isn't yet fully paying for. The numbers and examples below have been updated for 2026; the [sponsor page](/sponsor) always shows the current live total.
 
 ---
 
 We all want DDEV to be fully maintained at the level you depend on. Maintainer Stas Zhuk already does that work full-time. Now is the time to fully fund it.
 
-**DDEV's Funding**: DDEV is funded by individuals and organizations via [sponsorship](/sponsor) and invoiced support commitments. [Upsun](https://upsun.com) (formerly Platform.sh) [became lead sponsor in 2022](platform-sh-becomes-a-lead-sponsor-of-ddev.md) and remains a generous partner sponsor, though in 2025 they [changed their approach](platform-sh-ddev-funding-changes.md) from employing Randy to funding the Foundation directly, and in 2026 they [completed transfer of the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md). One consequence: the Foundation now has to budget for _both_ maintainers, which is why the funding goal covers both of us. As the pace of required maintenance and features has increased, we've explained how we intend to grow our maintainership for the long-term in a [couple](recruiting-maintainers.md) of [blog posts](expanding-ddev-maintainer-team.md), and laid out the bigger picture in [Sustainability for DDEV](sustainability-for-ddev.md). (DDEV's "fiscal entity" for funding is the US 501(c)(3) [DDEV Foundation](/foundation)).
+**DDEV's Funding**: DDEV is funded by individuals and organizations via [sponsorship](/sponsor) and invoiced support commitments. [Upsun](https://upsun.com) (formerly Platform.sh) [became lead sponsor in 2022](platform-sh-becomes-a-lead-sponsor-of-ddev.md) and has been a generous partner sponsor; its sponsorship [ends at the end of December 2026](upsun-sponsorship-ends.md). In 2025 they [changed their approach](platform-sh-ddev-funding-changes.md) from employing Randy to funding the Foundation directly, and in 2026 they [completed transfer of the DDEV trademark to the DDEV Foundation](upsun-trademark-transfer-complete.md). One consequence: the Foundation now has to budget for _both_ maintainers, which is why the funding goal covers both of us. As the pace of required maintenance and features has increased, we've explained how we intend to grow our maintainership for the long-term in a [couple](recruiting-maintainers.md) of [blog posts](expanding-ddev-maintainer-team.md), and laid out the bigger picture in [Sustainability for DDEV](sustainability-for-ddev.md). (DDEV's "fiscal entity" for funding is the US 501(c)(3) [DDEV Foundation](/foundation)).
 
 **Stas' Role as DDEV Maintainer**: In October, 2023, we [introduced Stas to the community](introducing-maintainer-stas.md) as our second maintainer, and since 2024 he has worked on DDEV full-time. He knows how all the testing and the various infrastructures work, has mastered the Go and Docker codebase, and has contributed thousands of bugfixes, features, and documentation improvements. As of July 2026, he has contributed [600 commits](https://github.com/ddev/ddev/graphs/contributors) to the main branch of the `ddev/ddev` project alone, second only through the whole history of DDEV to yours truly — nearly triple the 211 he had when this post was first written. He maintains add-ons, supports new contributors, answers questions in Discord, Slack, and the GitHub issue queue. If you want a sense of the person behind the work, read TheDropTimes' interview, [The Work Behind the Workflow](https://www.thedroptimes.com/interview/66467/work-behind-workflow-stas-zhuk-and-future-ddev). Nearly everything you rely on in a DDEV release passes through him.
 
