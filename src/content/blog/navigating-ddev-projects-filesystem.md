@@ -165,6 +165,7 @@ If you would rather click than type, the community has built several graphical f
 ### Commercial and Agency Tools
 
 - [DevWorkspacePro](https://devworkspacepro.com/) by damms005 is a commercial wrapper GUI. When we last looked it had no free trial.
+- [DDEV Hub](https://github.com/morgannc/ddev-hub) is an open source web console by [Adimeo](https://www.adimeo.com). It runs as a DDEV project on a shared development server and lets a team start, stop and restart projects and read their logs. For development only, not production.
 
 Didn't find yours? The [June 2026 newsletter](ddev-june-2026-newsletter.md) covers some of these tools as well. If you built a DDEV GUI, send a PR adding it here.
 
