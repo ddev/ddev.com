@@ -1,6 +1,6 @@
 ---
 title: "Thank You, Upsun. Now Help DDEV Reach Its Funding Goal"
-pubDate: 2026-12-14
+pubDate: 2026-12-17
 summary: Upsun (formerly Platform.sh) ends its sponsorship of the DDEV Foundation at the end of December 2026. Thank you, Upsun. That leaves DDEV about $2,800/month short of its $12,000/month funding goal, and we are asking the community to help reach it.
 author: Randy Fay
 featureImage:
@@ -17,7 +17,7 @@ categories:
 
 It's hard to overstate what Platform.sh, now Upsun, has done for DDEV:
 
-- When we were close to losing the right to use the name "DDEV", they [acquired the trademark](platform-sh-becomes-a-lead-sponsor-of-ddev.md), and in May 2026 they [donated it to the DDEV Foundation](upsun-trademark-transfer-complete.md) with no strings attached. They gave the Foundation the `ddev.com` and `ddev.site` domains too.
+- When we were close to losing the right to use the name "DDEV", they [acquired the trademark](platform-sh-becomes-a-lead-sponsor-of-ddev.md). Then they spent almost a year of legal back-and-forth, at their own expense, to [donate it to the DDEV Foundation](upsun-trademark-transfer-complete.md) in May 2026, with no strings attached. They gave the Foundation the `ddev.com` and `ddev.site` domains too.
 - From 2022 they were DDEV's lead sponsor, first employing me to work on DDEV, then [funding the Foundation directly](platform-sh-ddev-funding-changes.md) from 2025.
 
 Sponsor priorities change. What matters is that Upsun leaves DDEV in good shape: the Foundation owns the name and the domains, and the project is governed by its community. Thank you, Upsun, for years of generous support.
@@ -38,7 +38,7 @@ DDEV isn't in trouble. Sponsorship covers 77% of the goal, and the Foundation ow
 
 ## Why It Matters
 
-More than 27,000 developers use DDEV every month. In 2026, DDEV shipped seven releases, merged 822 pull requests not counting automated dependency updates, and closed 360 issues. Two maintainers review almost all of that work, keep DDEV current with new Docker, PHP, and database versions, and answer questions in issues and Discord.
+More than 27,000 developers use DDEV every month. In 2026, DDEV shipped seven releases, merged 822 pull requests not counting automated dependency updates, and closed 360 issues. Two maintainers review almost all of that work, keep DDEV current with new Docker, PHP, and database versions, and answer questions in issues and Discord. Fewer than 1 in 100 of those developers, or their employers, sponsor DDEV.
 
 Sponsorship pays for that maintainer time. Reaching the goal lets the Foundation commit to it for the long haul, instead of renegotiating it against the budget every year.
 
