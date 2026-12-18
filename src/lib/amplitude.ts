@@ -57,7 +57,7 @@ export const AMPLITUDE_SHARE_LINKS: Partial<
     "https://app.amplitude.com/analytics/share/5735804e9a83429cb6d131b62aa174a6",
 }
 
-const amplitudeCredentialsSet: boolean = (() => {
+export const amplitudeCredentialsSet: boolean = (() => {
   if (!process.env.AMPLITUDE_API_KEY || !process.env.AMPLITUDE_SECRET_KEY) {
     if (import.meta.env.PROD) {
       console.warn(
@@ -80,6 +80,45 @@ const authHeader = () =>
   Buffer.from(
     `${process.env.AMPLITUDE_API_KEY}:${process.env.AMPLITUDE_SECRET_KEY}`
   ).toString("base64")
+
+// Every build with Amplitude keys, such as Cloudflare Pages and the Test
+// workflow, spends the same hourly query budget, so builds can get HTTP 429.
+// Once retries run out, later requests in this build try only once.
+const RETRY_DELAYS_SECONDS = [10, 30]
+let amplitudeUnavailable = false
+
+/**
+ * GETs an Amplitude API URL and returns its parsed JSON, or null when
+ * Amplitude is still rate-limited or down after retries, so the page leaves
+ * that section out instead of failing the deploy. Other error statuses throw,
+ * since they point at a broken query or bad credentials.
+ */
+async function amplitudeGet(url: string, what: string): Promise<any | null> {
+  const delays = amplitudeUnavailable ? [] : RETRY_DELAYS_SECONDS
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, {
+      headers: { Authorization: authHeader() },
+    })
+    if (response.ok) {
+      return response.json()
+    }
+    if (response.status !== 429 && response.status < 500) {
+      throw new Error(
+        `Amplitude ${what} request failed: HTTP ${response.status}`
+      )
+    }
+    if (attempt >= delays.length) {
+      amplitudeUnavailable = true
+      console.warn(
+        `Amplitude ${what} request failed: HTTP ${response.status}, leaving its section out`
+      )
+      return null
+    }
+    const retryAfter = Number(response.headers.get("Retry-After"))
+    const seconds = retryAfter > 0 ? Math.min(retryAfter, 60) : delays[attempt]
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000))
+  }
+}
 
 export type AmplitudeChartRow = {
   label: string
@@ -329,21 +368,15 @@ export async function getAmplitudeChart(
       : null
   }
 
-  const response = await fetch(
+  const json = await amplitudeGet(
     `https://amplitude.com/api/3/chart/${chartId}/csv`,
-    {
-      headers: { Authorization: authHeader() },
-    }
+    `chart ${chartId}`
   )
-
-  if (!response.ok) {
-    throw new Error(
-      `Amplitude chart request failed for ${chartId}: HTTP ${response.status}`
-    )
+  if (!json) {
+    return null
   }
 
-  const { data: csvText } = await response.json()
-  const chart = parseAmplitudeChartCsv(csvText)
+  const chart = parseAmplitudeChartCsv(json.data)
 
   putCache(cacheFilename, JSON.stringify(chart))
 
@@ -393,20 +426,15 @@ export async function getMonthlyUserHistory(): Promise<MonthlyUserHistory | null
     m: "uniques",
   })
 
-  const response = await fetch(
+  const json = await amplitudeGet(
     `https://amplitude.com/api/2/events/segmentation?${params.toString()}`,
-    {
-      headers: { Authorization: authHeader() },
-    }
+    "monthly users"
   )
-
-  if (!response.ok) {
-    throw new Error(
-      `Amplitude segmentation request failed: HTTP ${response.status}`
-    )
+  if (!json) {
+    return null
   }
 
-  const { data } = await response.json()
+  const { data } = json
   // Drop the most recent month: with `end` set to today, its bucket is
   // still accumulating and would show as a misleading dip.
   const history: MonthlyUserHistory = {
@@ -477,20 +505,15 @@ async function getProjectPropertyBreakdown(
     m: "uniques",
   })
 
-  const response = await fetch(
+  const json = await amplitudeGet(
     `https://amplitude.com/api/2/events/segmentation?${params.toString()}`,
-    {
-      headers: { Authorization: authHeader() },
-    }
+    `"${propertyName}" breakdown`
   )
-
-  if (!response.ok) {
-    throw new Error(
-      `Amplitude segmentation request failed: HTTP ${response.status}`
-    )
+  if (!json) {
+    return null
   }
 
-  const { data } = await response.json()
+  const { data } = json
   const exclude = new Set(options.exclude ?? [])
   // Inline group_by returns seriesLabels as [groupIndex, label] pairs,
   // unlike the plain string labels the top-level `g` param returns above.
@@ -625,22 +648,18 @@ function finishedWeeksRange(weeks: number): { start: string; end: string } {
 // Runs an Events Segmentation query with an inline group_by and returns each
 // group's value over the whole range.
 async function getSegmentationGroups(
-  params: Record<string, string>
-): Promise<Map<string, number>> {
-  const response = await fetch(
+  params: Record<string, string>,
+  what: string
+): Promise<Map<string, number> | null> {
+  const json = await amplitudeGet(
     `https://amplitude.com/api/2/events/segmentation?${new URLSearchParams(params).toString()}`,
-    {
-      headers: { Authorization: authHeader() },
-    }
+    what
   )
-
-  if (!response.ok) {
-    throw new Error(
-      `Amplitude segmentation request failed: HTTP ${response.status}`
-    )
+  if (!json) {
+    return null
   }
 
-  const { data } = await response.json()
+  const { data } = json
   const groups = new Map<string, number>()
   // Inline group_by returns seriesLabels as [groupIndex, label] pairs.
   data.seriesLabels.forEach(
@@ -662,34 +681,46 @@ async function getSegmentationGroups(
 async function getCommandRuns(
   property: string,
   options: { weeks: number; allowed: Set<string>; filters?: object[] }
-): Promise<PropertyBreakdown> {
+): Promise<PropertyBreakdown | null> {
   const { start, end } = finishedWeeksRange(options.weeks)
   const filters = options.filters ?? []
   const range = { start, end, i: "1", limit: "1000" }
 
-  const runs = await getSegmentationGroups({
-    ...range,
-    e: JSON.stringify({
-      event_type: "Command",
-      filters,
-      group_by: [{ type: "event", value: property }],
-    }),
-    m: "totals",
-  })
+  const runs = await getSegmentationGroups(
+    {
+      ...range,
+      e: JSON.stringify({
+        event_type: "Command",
+        filters,
+        group_by: [{ type: "event", value: property }],
+      }),
+      m: "totals",
+    },
+    `"${property}" runs`
+  )
+  if (!runs) {
+    return null
+  }
   // With m=sums, the first group_by is the summed property and the second
   // is the grouping.
-  const summaryRuns = await getSegmentationGroups({
-    ...range,
-    e: JSON.stringify({
-      event_type: "Command Summary",
-      filters,
-      group_by: [
-        { type: "event", value: "Count" },
-        { type: "event", value: property },
-      ],
-    }),
-    m: "sums",
-  })
+  const summaryRuns = await getSegmentationGroups(
+    {
+      ...range,
+      e: JSON.stringify({
+        event_type: "Command Summary",
+        filters,
+        group_by: [
+          { type: "event", value: "Count" },
+          { type: "event", value: property },
+        ],
+      }),
+      m: "sums",
+    },
+    `"${property}" summaries`
+  )
+  if (!summaryRuns) {
+    return null
+  }
   for (const [label, count] of summaryRuns) {
     runs.set(label, (runs.get(label) ?? 0) + count)
   }
@@ -731,6 +762,9 @@ export async function getCommandUsage(): Promise<PropertyBreakdown | null> {
     weeks: 1,
     allowed: new Set(DDEV_COMMANDS),
   })
+  if (!breakdown) {
+    return null
+  }
 
   putCache(cacheFilename, JSON.stringify(breakdown))
 
@@ -765,6 +799,9 @@ export async function getPullUsage(): Promise<PropertyBreakdown | null> {
       },
     ],
   })
+  if (!breakdown) {
+    return null
+  }
 
   putCache(cacheFilename, JSON.stringify(breakdown))
 
