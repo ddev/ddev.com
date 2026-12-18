@@ -85,6 +85,10 @@ An SVG cut out of a page often depends on that page:
 - It must have a `viewBox`. Copy the numbers from `width`/`height` if needed.
 - Replace `currentColor`, CSS classes, and `var(--...)` fills with explicit
   colors taken from the site.
+- Before dropping the `class` attributes of an inline SVG, search the site's
+  stylesheets for rules on those classes. A rule such as
+  `.logo * { fill: currentColor }` overrides the `fill` written in the SVG,
+  so the logo the site shows can be green while its paths say `#000`.
 - Remove `<script>`, event handlers, and references to external files or
   fonts. Convert `<text>` to paths with Inkscape, with the font installed.
 - Set the padding in the `viewBox` so the logo carries the same visual weight
