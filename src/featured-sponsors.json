@@ -331,5 +331,13 @@
     "darklogo": "/logos/full-fat-things-dark.svg",
     "url": "https://www.fullfatthings.com/",
     "github": "fullfatthings"
+  },
+  {
+    "name": "Guave Interactive",
+    "type": "standard",
+    "logo": "/logos/guave-interactive.svg",
+    "darklogo": "/logos/guave-interactive-dark.svg",
+    "url": "https://www.guaveinteractive.ch/",
+    "github": "guavestudios"
   }
 ]
