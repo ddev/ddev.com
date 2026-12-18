@@ -10,6 +10,7 @@ import SponsorCTA from "../components/SponsorCTA.astro"
 import {
   AMPLITUDE_CHARTS,
   AMPLITUDE_SHARE_LINKS,
+  amplitudeCredentialsSet,
   getAmplitudeChart,
   getCommandUsage,
   getDatabaseTypes,
@@ -92,6 +93,25 @@ const cmsProjectTypeRows = cmsProjectTypes
 // chart's date range is fixed, and this needs a rolling trailing-12-months
 // window instead.
 const monthlyUserHistory = await getMonthlyUserHistory()
+// With credentials set, null means Amplitude was rate-limited or down.
+const amplitudeSectionsMissing =
+  amplitudeCredentialsSet &&
+  [
+    environment,
+    commandUsage,
+    cmsProjectTypes,
+    macosDockerProviders,
+    wsl2DockerProviders,
+    linuxDockerProviders,
+    macosArchitecture,
+    phpVersions,
+    databaseTypes,
+    ddevPull,
+    addOns,
+    versions,
+    timezones,
+    monthlyUserHistory,
+  ].some((result) => !result)
 const sponsorshipHistory = await getSponsorshipHistory()
 const sponsorshipData = await getSponsorshipData()
 const sponsorshipGoal = sponsorshipData?.current_goal
@@ -134,10 +154,19 @@ const sponsorshipGoal = sponsorshipData?.current_goal
         }
 
         {
-          !environment && (
+          !amplitudeCredentialsSet && !amplitudeUsesSampleData && (
             <p class="my-6 rounded border border-yellow-500 bg-yellow-50 p-4 text-yellow-900 dark:border-yellow-400 dark:bg-yellow-950 dark:text-yellow-100">
               Amplitude credentials aren't configured for this build, so live
               data isn't available right now.
+            </p>
+          )
+        }
+
+        {
+          amplitudeSectionsMissing && (
+            <p class="my-6 rounded border border-yellow-500 bg-yellow-50 p-4 text-yellow-900 dark:border-yellow-400 dark:bg-yellow-950 dark:text-yellow-100">
+              Amplitude didn't answer some requests during this build, so some
+              sections are missing. They come back with the next build.
             </p>
           )
         }
