@@ -20,7 +20,7 @@ And now there is a big wave of new features on the way. Here is Akiba to explain
 — Randy Fay
 :::
 
-The DDEV Integration plugin connects PhpStorm, IntelliJ IDEA Ultimate, and the other JetBrains IDEs to your DDEV projects. It configures the PHP and Node.js interpreters, the database connection, and a DDEV terminal for you, and lets you run DDEV actions from the IDE. This post covers what changed in the last few releases, what is merged for the next one, and the larger set of features that is in review now.
+The DDEV Integration plugin connects PhpStorm, IntelliJ IDEA Ultimate, and the other JetBrains IDEs to your DDEV projects. It configures the PHP and Node.js interpreters, the database connection, and a DDEV terminal for you, and lets you run DDEV actions from the IDE. This post covers what changed in the last few releases, what is merged for the next one, and what is in review and planned next.
 
 ## Keeping Up With JetBrains
 
@@ -57,9 +57,9 @@ These changes are on `main` and will go out in the next release.
 - **The DDEV interpreter is selected on first setup.** When you install the plugin into a project that already has a local PHP interpreter, the DDEV interpreter and DDEV Composer are now selected, instead of you having to delete `.idea` or pick them by hand ([#442](https://github.com/ddev/ddev-intellij-plugin/issues/442)). Interpreters you chose yourself are left alone.
 - **Service and database terminals.** Next to the DDEV web terminal, you can open a `mysql` or `psql` terminal, or `ddev ssh -s <service>` into any other service, from the IDE. This closes a request from 2022 ([#28](https://github.com/ddev/ddev-intellij-plugin/issues/28)).
 - **Container commands in the IDE terminal.** You can pick from suggested tools such as `wp` and `drush`, binaries discovered in your project's `vendor/bin/`, or your own command names and container paths, per project or for all DDEV projects. The plugin puts small launchers on the `PATH` of new IDE terminal tabs, so typing `drush status` in a local terminal runs it in the web container, in the matching directory, with host project paths in arguments translated to container paths and the exit code preserved. The launchers work across macOS, Linux, WSL, and Windows, and never start a stopped project.
-- **Database snapshots, import, and export** ([#569](https://github.com/ddev/ddev-intellij-plugin/pull/569)). Under **Tools → DDEV → Database**, you can create, restore (including sibling Git worktree snapshots), and clear snapshots, and run `ddev import-db` and `ddev export-db`.
-- **Projects in subfolders** ([#562](https://github.com/ddev/ddev-intellij-plugin/pull/562)). Open a subdirectory of a DDEV project in the IDE and the plugin still finds `.ddev/config.yaml` above it, closing a request from 2022 ([#113](https://github.com/ddev/ddev-intellij-plugin/issues/113)).
-- **No more intercepted `ddev` terminal commands** ([#582](https://github.com/ddev/ddev-intellij-plugin/pull/582)). Typing `ddev` commands in the IDE terminal now runs directly in your shell instead of being redirected into the Run tool window.
+- **Database snapshots, import, and export.** Under **Tools → DDEV → Database**, you can create, restore (including sibling Git worktree snapshots), and clear snapshots, and run `ddev import-db` and `ddev export-db` ([#569](https://github.com/ddev/ddev-intellij-plugin/pull/569)).
+- **Projects in subfolders.** Open a subdirectory of a DDEV project in the IDE and the plugin still finds `.ddev/config.yaml` above it, closing a request from 2022 ([#113](https://github.com/ddev/ddev-intellij-plugin/issues/113)).
+- **No more intercepted `ddev` terminal commands.** Typing `ddev` commands in the IDE terminal now runs directly in your shell instead of being redirected into the Run tool window ([#582](https://github.com/ddev/ddev-intellij-plugin/pull/582)).
 - **No credentials in logs.** Log messages and error reports no longer include command arguments, raw command output, or database passwords.
 
 ## In Review: The Next Wave
