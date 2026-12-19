@@ -81,7 +81,7 @@
       <rect x="20" y="746" width="170" height="52" rx="8" fill="#2f3135"/>
       <text x="105" y="782" text-anchor="middle" fill="#ffffff">DDEV web</text>
       <text x="270" y="782" text-anchor="middle" fill="#9da0a8">DDEV db</text>
-      <text x="440" y="782" text-anchor="middle" fill="#9da0a8">mailpit</text>
+      <text x="450" y="782" text-anchor="middle" fill="#9da0a8">DDEV redis</text>
           </g>
     <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="32" xml:space="preserve">
       <text x="34" y="870"><tspan fill="#28c840">shop-site-web</tspan><tspan fill="#bcbec4">:/var/www/html$ </tspan><tspan fill="#ffffff">drush status</tspan></text>
