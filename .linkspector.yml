@@ -61,6 +61,11 @@ ignorePatterns:
   # linkspector's headless browser always gets a 403 even though the page is
   # fine for a logged-in member.
   - pattern: "^https://drupal\\.slack\\.com"
+  # Cloudflare bot challenge. Verified 2026-12-28: the site returns 403 with
+  # "cf-mitigated: challenge", and the Wayback Machine has every linked page.
+  - pattern: "^https://(www\\.)?thedroptimes\\.com"
+  # Intermittently answers automated requests with a 503 or a captcha page.
+  - pattern: "^https://www\\.amazon\\.it/"
 aliveStatusCodes:
   - 200
   - 206
