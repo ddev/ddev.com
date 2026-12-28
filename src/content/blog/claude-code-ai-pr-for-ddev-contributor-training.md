@@ -39,7 +39,6 @@ Here's our August 21, 2025 [Contributor Training](/blog/category/training) on us
 
 - For complex initiatives, explain the entire goal in detail to Claude and then get it to write a PRD, then commit the PRD into the repository. That way you'll have a high-quality set of context to use.
 - Put all your general directives in a `CLAUDE.md` file like [DDEV's AGENTS.md](https://github.com/ddev/ddev/blob/main/AGENTS.md) (originally `CLAUDE.md`). Their docs claim that directives like this will be used properly to guide Claude's behavior, and it does help, but Claude does not seem to be strictly obedient and I often have to remind it of basic DDEV precepts.
-- [TaskMaster AI](https://github.com/eyaltoledano/claude-task-master) is a pretty good structural tool. You can give it a PRD and have it create a task list, then Claude can use it to navigate that task list. This would have been a great tool long before AI, but I rarely used that much structure in my coding before using this tool and AI.
 - Every time you accomplish a bit of something, make a commit or have Claude make a commit. That way you can roll it back, or review just one item. (This works for you as a human also.) Thanks [@shaal](https://www.drupal.org/u/shaal).
 
 ## Capabilities
@@ -68,7 +67,6 @@ This isn't an adequate place to discuss responsible AI, but:
 ## Resources
 
 - [Claude Code AI](https://www.anthropic.com/claude-code)
-- [TaskMaster AI](https://github.com/eyaltoledano/claude-task-master)
 - [Slides](https://rfay.github.io/ddev-claude-presentation/) and supporting [repository](https://github.com/rfay/ddev-claude-presentation) built on [reveal.js](https://revealjs.com/), created using Claude.
 - [Coursera Claude Code Course](https://www.coursera.org/learn/claude-code): I took this as a free course; it didn't take too long and I learned a lot that I would not have known otherwise.
 
