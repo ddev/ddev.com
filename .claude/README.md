@@ -50,3 +50,6 @@ A SessionStart hook sets `core.hooksPath` to `.claude/git-hooks` through
 `.git/hooks` other than `pre-push`, which the hook chains to. The deny rules on
 `--no-verify` and `core.hooksPath` keep Claude from switching the backstop off
 by accident; they are not a security boundary.
+
+The deny rules on `.env` and `.env.production` also stop commands such as
+`cat .env`, but not a script or a `grep -r` that reads them.

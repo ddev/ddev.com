@@ -13,8 +13,7 @@ Callouts, code blocks, images, and other Markdown features are in
 ## Voice
 
 A post is a developer telling other developers what works, with the commands
-to show it. `navigating-ddev-projects-filesystem.md` is a good model. The
-words banned in `AGENTS.md` apply here too.
+to show it. `navigating-ddev-projects-filesystem.md` is a good model.
 
 - Open with the problem, the news, or the question behind the post, not with
   "In today's...", "Whether you're a ... or a ...", or a preview of the post.
@@ -94,5 +93,5 @@ skill.
 
 ## Checks
 
-Run `ddev textlint` (terminology and stop words, per `.textlintrc`, for
-`src/content/**` only), and spell check new prose yourself.
+`ddev textlint` checks terminology, not spelling, so spell check new prose
+yourself.
