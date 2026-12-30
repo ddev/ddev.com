@@ -36,7 +36,9 @@
       "Bash(git push * -f)",
       "Bash(git push * -f *)",
       "Bash(git push * +*)",
-      "Bash(git *core.hooksPath*)"
+      "Bash(git *core.hooksPath*)",
+      "Read(.env)",
+      "Read(.env.production)"
     ],
     "ask": ["Bash(git push *)"]
   },

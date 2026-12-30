@@ -6,8 +6,8 @@ DDEV is in `README.md`.
 
 ## Where the rest of the guidance lives
 
-Read the file that matches what you are touching. Claude Code loads these on
-its own.
+Read the file that matches what you are touching. Claude Code loads the rules
+and skills among them on its own.
 
 | Working on                                        | Read                                  |
 | ------------------------------------------------- | ------------------------------------- |
@@ -20,11 +20,9 @@ its own.
 | A commit or PR                                    | `/ddev:commit`, see Git workflow      |
 | A comment, in any code file                       | `.claude/rules/comments.md`           |
 
-Fetch files from GitHub through `raw.githubusercontent.com`; a
-`github.com/.../blob/...` page wraps the file in markup that costs tokens and
-can be summarized instead of read. DDEV's
-[organization-wide patterns](https://raw.githubusercontent.com/ddev/.github/main/AGENTS.md)
-mostly restate this file, which **wins where they differ**.
+Fetch files from GitHub through `raw.githubusercontent.com`, not
+`github.com/.../blob/...` pages. This file **wins where it differs** from DDEV's
+[organization-wide patterns](https://raw.githubusercontent.com/ddev/.github/main/AGENTS.md).
 
 ## Claude Code automation
 
@@ -42,10 +40,6 @@ treat them as facts about the environment rather than steps to repeat:
   commit.
 - Editing a file runs `ddev prettier` on it, and `ddev textlint` too under
   `src/content/`. Errors they cannot fix are shown to Claude.
-- `git push` asks for approval every time, and a `pre-push` hook in
-  `.claude/git-hooks/` refuses pushes to `ddev/ddev.com`, deletions, and
-  anything but a branch. Force-pushes to a fork pass the hook; plain
-  `--force`, `-f`, and `+<refspec>` are denied, so use `--force-with-lease`.
 
 ## Commands
 
@@ -61,8 +55,7 @@ ddev logs               # Dev server output, from the astro-dev-daemon
 
 The dev server with hot reload is at `https://<projectname>.ddev.site:4321`,
 and the last build at `https://<projectname>.ddev.site`. File arguments to
-`ddev prettier` and `ddev textlint` are relative to the project root. CI runs
-the check-only `npm run prettier` and `npm run textlint` on every PR.
+`ddev prettier` and `ddev textlint` are relative to the project root.
 
 ## Before committing
 
@@ -74,14 +67,14 @@ the check-only `npm run prettier` and `npm run textlint` on every PR.
 
 ## Architecture
 
-The layout under `src/` is standard Astro (`components/`, `content/`,
-`layouts/`, `lib/`, `pages/`, `styles/`). The parts that are not obvious:
+What the tree doesn't show:
 
 - Content collections are validated by `src/content.config.ts`, so a bad
   author or category fails the build.
 - `src/lib/api.ts` fetches GitHub data with `GITHUB_TOKEN` from `.env` (see
   `.env.example` and `README.md`) and caches responses in `cache/` during
-  development. Content work needs no token; without one, sponsorship data
+  development. Never read `.env`, because its token would stay in the
+  transcript. Content work needs no token; without one, sponsorship data
   falls back to sample data.
 - `src/featured-sponsors.json` also generates the SVG sponsor badges
   (`src/pages/resources/featured-sponsors*.svg.js`) used in the main DDEV
@@ -94,24 +87,19 @@ Applies to conversation, commit messages, PR text, content, and comments:
 
 - Direct, concise language. State findings plainly, including what failed or
   was not verified.
-- **Never use any of these, in any form:** `comprehensive`, `complete`,
-  `full`, `entire`, `thorough`, `detailed`, `seamless`, `genuine`,
-  `genuinely`, `honest`, `honestly`, `truly`, `really` (as an intensifier),
-  `perfect`, `perfectly`, `robust`, `powerful`, `effortless`,
-  `production-ready`, `tremendous`, `dramatically`, `revolutionary`, `delve`,
-  `elevate`, `unleash`. They assert importance instead of showing it; delete
-  the word, and if that changes the meaning, the claim needed evidence.
-- No flattery (`You're absolutely right`, `Great question`), no introductory
-  phrases ("I'd be happy to"), and no closing summary unless asked. Lead with
-  the substance.
+- Never use any form of: `comprehensive`, `seamless`, `genuine`, `honest`,
+  `truly`, `really` (as an intensifier), `perfect`, `robust`, `powerful`,
+  `effortless`, `production-ready`, `tremendous`, `dramatically`,
+  `revolutionary`, `delve`, `elevate`, `unleash`. They assert importance
+  instead of showing it: delete the word, and if that changes the meaning, the
+  claim needed evidence.
+- Lead with the substance, with no closing summary unless asked.
 - Prefer `jq` over Python for JSON in shell commands.
 
 ## Files
 
-- **Never add trailing whitespace.** Empty lines must contain no spaces or tabs.
-- Match the file's indentation and line endings, and the surrounding
-  component patterns. Prettier has no Astro plugin here, so nothing formats
-  `.astro` files; match their style by hand.
+- Never add trailing whitespace, on empty lines either. Nothing formats
+  `.astro` files, so match the style around your change by hand.
 - Use kebab-case for blog post filenames, and SVG for logos in
   `public/logos/`.
 - Put temporary files and scripts in `~/tmp`, not the repository.
