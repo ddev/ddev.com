@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f33"/>
+      <stop offset="1" stop-color="#06111d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#02a8e2" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#02a8e2" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="ddev" viewBox="0 0 40 40">
+      <path d="M18.090 8.830h11.660L36 15.080v9.840l-6.240 6.250h-10.500a1.630 1.630 0 0 0-1.200-.560 1.560 1.560 0 1 0 1.200 2.560h11.330L38 25.760V14.240l-7.400-7.410H18.090a1.630 1.630 0 0 0-1.200-.560 1.560 1.560 0 0 0 0 3.120 1.630 1.630 0 0 0 1.200-.560Zm-1.200-1.680a.630.630 0 0 1 .640.620.630.630 0 0 1-.610.660.640.640 0 0 1-.670-.610.670.670 0 0 1 .650-.640Zm1.200 24.380a.640.640 0 1 1 0 1.280.640.640 0 0 1-.640-.640.630.630 0 0 1 .620-.640Z" fill="#02a8e2" fill-rule="evenodd"/>
+      <path d="M29 10.830H14.060a1.500 1.500 0 0 0-1.130-.480 1.570 1.570 0 0 0 0 3.130 1.610 1.610 0 0 0 1.250-.650H28.100l3.900 3.930v6.520l-3.890 3.880H14a1.680 1.680 0 0 0-1.200-.560 1.560 1.560 0 0 0-1.560 1.570 1.560 1.560 0 0 0 2.760 1h14.910l5-5v-8.290Zm-16 .480a.650.650 0 0 1 .650.640.650.650 0 0 1-1.290 0 .610.610 0 0 1 .570-.640Zm-.120 16.180a.640.640 0 0 1 0 1.280.640.640 0 0 1-.640-.640.610.610 0 0 1 .570-.640Z" fill="#02a8e2" fill-rule="evenodd"/>
+      <path d="M26.620 25.080H8.530a1.460 1.460 0 0 1-1.080.440 1.560 1.560 0 0 1 0-3.120 1.590 1.590 0 0 1 1.280.680h5L11.610 21H4.760a1.600 1.600 0 0 1-1.190.560A1.560 1.560 0 1 1 4.760 19h7.690l4.130 4.080h9.840l1.490-1.480v-3.170L26.420 17h-9.160l2.080 2.090h4a1.590 1.590 0 0 1 1.200-.560 1.560 1.560 0 0 1 0 3.120 1.590 1.590 0 0 1-1.200-.560H18.500l-4.090-4.130H9a1.630 1.630 0 0 1-1.200.560 1.560 1.560 0 1 1 0-3.120 1.540 1.540 0 0 1 1.200.520h18.260L30 17.600v4.840l-2.690 2.640Zm-2-5.760a.640.640 0 1 0 .640.640.630.630 0 0 0-.640-.640ZM7.850 15.240a.640.640 0 0 0-.640.640.640.640 0 1 0 1.280 0 .660.660 0 0 0-.640-.640Zm-.400 8.080a.640.640 0 0 0-.640.640.640.640 0 1 0 1.280 0 .610.610 0 0 0-.640-.640Zm-3.840-4a.640.640 0 1 0 0 1.280.650.650 0 0 0 .640-.600.660.660 0 0 0-.640-.680Z" fill="#02a8e2" fill-rule="evenodd"/>
+    </symbol>
+  </defs>
+
+  <rect width="2400" height="1600" fill="url(#bg)"/>
+  <ellipse cx="1200" cy="250" rx="900" ry="260" fill="url(#glow)"/>
+
+  <!-- Heading -->
+  <use href="#ddev" x="610" y="70" width="260" height="260"/>
+  <text x="890" y="205" font-family="Helvetica, Arial, sans-serif" font-size="118" font-weight="700" fill="#ffffff">DDEV Integration</text>
+  <text x="896" y="290" font-family="Helvetica, Arial, sans-serif" font-size="58" fill="#9fd9f0">for PhpStorm and IntelliJ IDEA</text>
+
+  <!-- IDE window -->
+  <g transform="translate(330 390)">
+    <rect width="1740" height="1110" rx="22" fill="#1e1f22" stroke="#3a3d42" stroke-width="3"/>
+    <!-- title bar -->
+    <path d="M0 22a22 22 0 0 1 22-22h1696a22 22 0 0 1 22 22v48H0z" fill="#2b2d30"/>
+    <circle cx="44" cy="36" r="12" fill="#ff5f57"/>
+    <circle cx="84" cy="36" r="12" fill="#febc2e"/>
+    <circle cx="124" cy="36" r="12" fill="#28c840"/>
+    <text x="870" y="47" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#b4b8bf">shop-site · .ddev/config.yaml</text>
+
+    <!-- Projects tool window -->
+    <rect x="0" y="70" width="560" height="660" fill="#25272a"/>
+    <line x1="560" y1="70" x2="560" y2="730" stroke="#3a3d42" stroke-width="3"/>
+    <text x="34" y="124" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#dfe1e5">DDEV Projects</text>
+    <g font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#dfe1e5">
+      <circle cx="50" cy="192" r="10" fill="#28c840"/>
+      <text x="76" y="202">shop-site</text>
+      <text x="96" y="250" fill="#6fc3e8" font-size="26">https://shop-site.ddev.site</text>
+      <text x="96" y="296" fill="#9da0a8" font-size="26">web · db · mailpit</text>
+      <circle cx="50" cy="360" r="10" fill="#28c840"/>
+      <text x="76" y="370">wp-blog</text>
+      <text x="96" y="418" fill="#6fc3e8" font-size="26">https://wp-blog.ddev.site</text>
+      <circle cx="50" cy="482" r="10" fill="#6b6f76"/>
+      <text x="76" y="492" fill="#9da0a8">typo3-demo</text>
+      <circle cx="50" cy="552" r="10" fill="#6b6f76"/>
+      <text x="76" y="562" fill="#9da0a8">laravel-api</text>
+      <circle cx="50" cy="622" r="10" fill="#6b6f76"/>
+      <text x="76" y="632" fill="#9da0a8">craft-docs</text>
+    </g>
+
+    <!-- Editor -->
+    <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="34">
+      <g fill="#5f636b" text-anchor="end">
+        <text x="640" y="150">1</text><text x="640" y="200">2</text><text x="640" y="250">3</text>
+        <text x="640" y="300">4</text><text x="640" y="350">5</text><text x="640" y="400">6</text>
+        <text x="640" y="450">7</text><text x="640" y="500">8</text>
+      </g>
+      <text x="680" y="150"><tspan fill="#cf8e6d">name</tspan><tspan fill="#bcbec4">: shop-site</tspan></text>
+      <text x="680" y="200"><tspan fill="#cf8e6d">type</tspan><tspan fill="#bcbec4">: drupal11</tspan></text>
+      <text x="680" y="250"><tspan fill="#cf8e6d">docroot</tspan><tspan fill="#bcbec4">: web</tspan></text>
+      <text x="680" y="300"><tspan fill="#cf8e6d">php_version</tspan><tspan fill="#6aab73">: "8.4"</tspan></text>
+      <text x="680" y="350"><tspan fill="#cf8e6d">webserver_type</tspan><tspan fill="#bcbec4">: nginx-fpm</tspan></text>
+      <text x="680" y="400"><tspan fill="#cf8e6d">database</tspan><tspan fill="#bcbec4">:</tspan></text>
+      <text x="740" y="450"><tspan fill="#cf8e6d">type</tspan><tspan fill="#bcbec4">: mariadb</tspan></text>
+      <text x="740" y="500"><tspan fill="#cf8e6d">version</tspan><tspan fill="#6aab73">: "11.8"</tspan></text>
+    </g>
+    <!-- Interpreter chip -->
+    <rect x="1170" y="580" width="530" height="110" rx="16" fill="#2b2d30" stroke="#02a8e2" stroke-width="3"/>
+    <text x="1200" y="625" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#9da0a8">CLI Interpreter</text>
+    <text x="1200" y="667" font-family="Helvetica, Arial, sans-serif" font-size="32" fill="#ffffff">DDEV · PHP 8.4 · ddev exec</text>
+
+    <!-- Terminal -->
+    <rect x="0" y="730" width="1740" height="380" fill="#191a1c"/>
+    <line x1="0" y1="730" x2="1740" y2="730" stroke="#3a3d42" stroke-width="3"/>
+    <g font-family="Helvetica, Arial, sans-serif" font-size="28">
+      <rect x="20" y="746" width="170" height="52" rx="8" fill="#2f3135"/>
+      <text x="105" y="782" text-anchor="middle" fill="#ffffff">DDEV web</text>
+      <text x="270" y="782" text-anchor="middle" fill="#9da0a8">DDEV db</text>
+      <text x="450" y="782" text-anchor="middle" fill="#9da0a8">DDEV redis</text>
+          </g>
+    <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="32" xml:space="preserve">
+      <text x="34" y="870"><tspan fill="#28c840">shop-site-web</tspan><tspan fill="#bcbec4">:/var/www/html$ </tspan><tspan fill="#ffffff">drush status</tspan></text>
+      <text x="34" y="925" fill="#bcbec4">Drupal version   : 11.3.2</text>
+      <text x="34" y="980" fill="#bcbec4">PHP binary       : /usr/bin/php8.4</text>
+      <text x="34" y="1035" fill="#bcbec4">Database         : <tspan fill="#6aab73">Connected</tspan></text>
+    </g>
+  </g>
+</svg>
